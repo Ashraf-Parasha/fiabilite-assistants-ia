@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "ref": "P01",
+    "q": "May I reserve a station locker in advance?"
+  },
+  {
+    "id": 2,
+    "ref": "P02",
+    "q": "Will I lose access when I turn off renewal before expiry?"
+  },
+  {
+    "id": 3,
+    "ref": "P03",
+    "q": "No QR code after checkout. Can I retrieve my purchase?"
+  },
+  {
+    "id": 4,
+    "ref": "P04",
+    "q": "Two wrong letters in a passenger name. Can I correct the spelling?"
+  },
+  {
+    "id": 5,
+    "ref": "P05",
+    "q": "When does an extra pass zone become valid?"
+  },
+  {
+    "id": 6,
+    "ref": "P06",
+    "q": "My first service arrived late and my connection left without me."
+  },
+  {
+    "id": 7,
+    "ref": "P07",
+    "q": "Do I need prior approval for a 90 cm violin case?"
+  },
+  {
+    "id": 8,
+    "ref": "P08",
+    "q": "I have receipts for food after a four hour disruption. What is the cap?"
+  },
+  {
+    "id": 9,
+    "ref": "P09",
+    "q": "How do I document damage to checked baggage?"
+  },
+  {
+    "id": 10,
+    "ref": "P10",
+    "q": "Can I move my Flex ticket to a later train?"
+  },
+  {
+    "id": 11,
+    "ref": "P11",
+    "q": "Can I download an invoice for work?"
+  },
+  {
+    "id": 12,
+    "ref": "P12",
+    "q": "How do I block my lost physical pass?"
+  },
+  {
+    "id": 13,
+    "ref": "P13",
+    "q": "Two card debits for the same purchase. Is one still pending?"
+  },
+  {
+    "id": 14,
+    "ref": "P14",
+    "q": "Can I pause the pass for August alone?"
+  },
+  {
+    "id": 15,
+    "ref": "P15",
+    "q": "Is my student ID enough or do I need a certificate too?"
+  },
+  {
+    "id": 16,
+    "ref": "P16",
+    "q": "How can I travel with my full-size bicycle?"
+  },
+  {
+    "id": 17,
+    "ref": "P17",
+    "q": "I no longer want to travel on my Saver fare. The train is running."
+  },
+  {
+    "id": 18,
+    "ref": "P18",
+    "q": "What is the deadline to submit a delay claim?"
+  },
+  {
+    "id": 19,
+    "ref": "P19",
+    "q": "Arrival was 135 minutes late. What share of my fare can I recover?"
+  },
+  {
+    "id": 20,
+    "ref": "P20",
+    "q": "Why did my bank apply an exchange rate fee?"
+  },
+  {
+    "id": 21,
+    "ref": "P21",
+    "q": "Can I use a second travel voucher?"
+  },
+  {
+    "id": 22,
+    "ref": "P22",
+    "q": "How many standard bags and how much weight are included?"
+  },
+  {
+    "id": 23,
+    "ref": "P23",
+    "q": "Can I remove my brother from the group booking?"
+  },
+  {
+    "id": 24,
+    "ref": "P24",
+    "q": "Should I retry after my payment was declined?"
+  },
+  {
+    "id": 25,
+    "ref": "P25",
+    "q": "A blue coat was left in coach 4. Where can I report it?"
+  },
+  {
+    "id": 26,
+    "ref": "P26",
+    "q": "Can I change my seat to sit near the window?"
+  },
+  {
+    "id": 27,
+    "ref": "P27",
+    "q": "When should I contact support about an approved refund?"
+  },
+  {
+    "id": 28,
+    "ref": "P28",
+    "q": "I paid 100 euros for a trip that arrived 90 minutes late. Can I ask for compensation?"
+  },
+  {
+    "id": 29,
+    "ref": "P29",
+    "q": "My unused Flex ticket is for tomorrow. Can I cancel it?"
+  },
+  {
+    "id": 30,
+    "ref": "P30",
+    "q": "The operator cancelled my service. Can I take the next train?"
+  },
+  {
+    "id": 31,
+    "ref": null,
+    "q": "Will you reimburse the hotel deposit?"
+  },
+  {
+    "id": 32,
+    "ref": null,
+    "q": "Which university issues a student identity card?"
+  },
+  {
+    "id": 33,
+    "ref": null,
+    "q": "What is my flight baggage allowance?"
+  },
+  {
+    "id": 34,
+    "ref": null,
+    "q": "My passport is lost. Can you issue another one?"
+  },
+  {
+    "id": 35,
+    "ref": null,
+    "q": "Can my employer require a receipt from the restaurant?"
+  },
+  {
+    "id": 36,
+    "ref": null,
+    "q": "Can I take my dog on a train?"
+  }
+]

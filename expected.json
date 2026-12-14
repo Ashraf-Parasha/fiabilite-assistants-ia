@@ -1,0 +1,767 @@
+{
+ "summary": {
+  "cos": [
+   27,
+   30,
+   0.9444444444444444
+  ],
+  "bm": [
+   27,
+   30,
+   0.9444444444444444
+  ],
+  "rrf": [
+   27,
+   30,
+   0.9444444444444444
+  ],
+  "filter": [
+   27,
+   29,
+   0.9333333333333333
+  ]
+ },
+ "risk": [
+  [
+   0,
+   36,
+   9,
+   45
+  ],
+  [
+   0.05,
+   36,
+   9,
+   45
+  ],
+  [
+   0.1,
+   36,
+   9,
+   45
+  ],
+  [
+   0.15,
+   33,
+   6,
+   33
+  ],
+  [
+   0.2,
+   30,
+   3,
+   21
+  ],
+  [
+   0.25,
+   27,
+   1,
+   14
+  ],
+  [
+   0.3,
+   24,
+   1,
+   17
+  ],
+  [
+   0.35,
+   17,
+   1,
+   24
+  ],
+  [
+   0.4,
+   11,
+   0,
+   25
+  ],
+  [
+   0.45,
+   7,
+   0,
+   29
+  ],
+  [
+   0.5,
+   4,
+   0,
+   32
+  ],
+  [
+   0.55,
+   1,
+   0,
+   35
+  ],
+  [
+   0.6,
+   0,
+   0,
+   36
+  ],
+  [
+   0.65,
+   0,
+   0,
+   36
+  ],
+  [
+   0.7,
+   0,
+   0,
+   36
+  ],
+  [
+   0.75,
+   0,
+   0,
+   36
+  ],
+  [
+   0.8,
+   0,
+   0,
+   36
+  ],
+  [
+   0.85,
+   0,
+   0,
+   36
+  ],
+  [
+   0.9,
+   0,
+   0,
+   36
+  ],
+  [
+   0.95,
+   0,
+   0,
+   36
+  ],
+  [
+   1,
+   0,
+   0,
+   36
+  ]
+ ],
+ "teams": 29,
+ "items": [
+  {
+   "id": 1,
+   "ref": "P01",
+   "top": [
+    "P01",
+    "P02",
+    "P16"
+   ],
+   "score": 0.23870063825620935,
+   "margin": 0.0963350845891297,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 2,
+   "ref": "P02",
+   "top": [
+    "P02",
+    "P30",
+    "P21"
+   ],
+   "score": 0.4814752817766831,
+   "margin": 0.3769365379303717,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 3,
+   "ref": "P03",
+   "top": [
+    "P03",
+    "P27",
+    "P28"
+   ],
+   "score": 0.5401715275814611,
+   "margin": 0.4492438343678485,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 4,
+   "ref": "P04",
+   "top": [
+    "P04",
+    "P23",
+    "P02"
+   ],
+   "score": 0.5615367113478372,
+   "margin": 0.3587903018593706,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 5,
+   "ref": "P05",
+   "top": [
+    "P12",
+    "P05",
+    "P15"
+   ],
+   "score": 0.22919318703832436,
+   "margin": 0.02314282109261434,
+   "correct": false,
+   "teamOK": true,
+   "cos": 2,
+   "bm": 2,
+   "rrf": 2,
+   "filter": 2
+  },
+  {
+   "id": 6,
+   "ref": "P06",
+   "top": [
+    "P03",
+    "P06",
+    "P25"
+   ],
+   "score": 0.18286369598721458,
+   "margin": 0.09147931380250394,
+   "correct": false,
+   "teamOK": false,
+   "cos": 2,
+   "bm": 3,
+   "rrf": 2,
+   "filter": 31
+  },
+  {
+   "id": 7,
+   "ref": "P07",
+   "top": [
+    "P07",
+    "P06",
+    "P27"
+   ],
+   "score": 0.38086860456037164,
+   "margin": 0.22472066779532043,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 8,
+   "ref": "P08",
+   "top": [
+    "P08",
+    "P27",
+    "P06"
+   ],
+   "score": 0.3709816270922553,
+   "margin": 0.18962367549791956,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 9,
+   "ref": "P09",
+   "top": [
+    "P09",
+    "P01",
+    "P10"
+   ],
+   "score": 0.38599155865112117,
+   "margin": 0.2687002581041316,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 10,
+   "ref": "P10",
+   "top": [
+    "P10",
+    "P29",
+    "P03"
+   ],
+   "score": 0.33935144924444166,
+   "margin": 0.09529173940838473,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 11,
+   "ref": "P11",
+   "top": [
+    "P11",
+    "P08",
+    "P29"
+   ],
+   "score": 0.3122897949427892,
+   "margin": 0.1458081486196637,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 12,
+   "ref": "P12",
+   "top": [
+    "P12",
+    "P03",
+    "P25"
+   ],
+   "score": 0.5122522329522854,
+   "margin": 0.38020562664372304,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 13,
+   "ref": "P13",
+   "top": [
+    "P13",
+    "P21",
+    "P19"
+   ],
+   "score": 0.30685299288095347,
+   "margin": 0.1542098295865597,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 14,
+   "ref": "P14",
+   "top": [
+    "P14",
+    "P12",
+    "P02"
+   ],
+   "score": 0.2550101865667722,
+   "margin": 0.05922064288624304,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 15,
+   "ref": "P15",
+   "top": [
+    "P15",
+    "P03",
+    "P06"
+   ],
+   "score": 0.440667027893184,
+   "margin": 0.27320169558420737,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 16,
+   "ref": "P16",
+   "top": [
+    "P16",
+    "P03",
+    "P29"
+   ],
+   "score": 0.3657209163339096,
+   "margin": 0.16981711658834775,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 17,
+   "ref": "P17",
+   "top": [
+    "P17",
+    "P30",
+    "P10"
+   ],
+   "score": 0.26903811897717156,
+   "margin": 0.06728700981878905,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 18,
+   "ref": "P18",
+   "top": [
+    "P18",
+    "P08",
+    "P19"
+   ],
+   "score": 0.4028178931943226,
+   "margin": 0.20930982646972077,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 19,
+   "ref": "P19",
+   "top": [
+    "P19",
+    "P28",
+    "P29"
+   ],
+   "score": 0.3666881749915405,
+   "margin": 0.06580307844864675,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 20,
+   "ref": "P20",
+   "top": [
+    "P21",
+    "P03",
+    "P20"
+   ],
+   "score": 0.14202247064072587,
+   "margin": 0.0015643486911315896,
+   "correct": false,
+   "teamOK": true,
+   "cos": 3,
+   "bm": 2,
+   "rrf": 3,
+   "filter": 2
+  },
+  {
+   "id": 21,
+   "ref": "P21",
+   "top": [
+    "P21",
+    "P02",
+    "P13"
+   ],
+   "score": 0.4489110133015588,
+   "margin": 0.3006072943897738,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 22,
+   "ref": "P22",
+   "top": [
+    "P22",
+    "P30",
+    "P28"
+   ],
+   "score": 0.3477845224092715,
+   "margin": 0.14908283757620355,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 23,
+   "ref": "P23",
+   "top": [
+    "P23",
+    "P03",
+    "P29"
+   ],
+   "score": 0.4171177927376273,
+   "margin": 0.2285636924501189,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 24,
+   "ref": "P24",
+   "top": [
+    "P24",
+    "P03",
+    "P27"
+   ],
+   "score": 0.32503335897930075,
+   "margin": 0.10486029326921509,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 25,
+   "ref": "P25",
+   "top": [
+    "P25",
+    "P02",
+    "P29"
+   ],
+   "score": 0.47936734244029405,
+   "margin": 0.35059285181399813,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 26,
+   "ref": "P26",
+   "top": [
+    "P26",
+    "P10",
+    "P03"
+   ],
+   "score": 0.32531392212941407,
+   "margin": 0.11706790164196629,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 27,
+   "ref": "P27",
+   "top": [
+    "P27",
+    "P11",
+    "P30"
+   ],
+   "score": 0.2861821777069423,
+   "margin": 0.10227824762417947,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 28,
+   "ref": "P28",
+   "top": [
+    "P28",
+    "P19",
+    "P20"
+   ],
+   "score": 0.3475262270504402,
+   "margin": 0.06926663295234309,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 29,
+   "ref": "P29",
+   "top": [
+    "P29",
+    "P03",
+    "P17"
+   ],
+   "score": 0.5155732444263981,
+   "margin": 0.34609936763605587,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 30,
+   "ref": "P30",
+   "top": [
+    "P30",
+    "P17",
+    "P03"
+   ],
+   "score": 0.4559001071868264,
+   "margin": 0.29178487518654733,
+   "correct": true,
+   "teamOK": true,
+   "cos": 1,
+   "bm": 1,
+   "rrf": 1,
+   "filter": 1
+  },
+  {
+   "id": 31,
+   "ref": null,
+   "top": [
+    "P29",
+    "P21",
+    "P24"
+   ],
+   "score": 0.18723357634273638,
+   "margin": 0.0107404442177855,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  },
+  {
+   "id": 32,
+   "ref": null,
+   "top": [
+    "P15",
+    "P12",
+    "P13"
+   ],
+   "score": 0.3835833544391462,
+   "margin": 0.1428635272140586,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  },
+  {
+   "id": 33,
+   "ref": null,
+   "top": [
+    "P09",
+    "P03",
+    "P22"
+   ],
+   "score": 0.1758762746493424,
+   "margin": 0.025111926985371985,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  },
+  {
+   "id": 34,
+   "ref": null,
+   "top": [
+    "P24",
+    "P29",
+    "P02"
+   ],
+   "score": 0.1449418607683661,
+   "margin": 0.005751473315977362,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  },
+  {
+   "id": 35,
+   "ref": null,
+   "top": [
+    "P03",
+    "P23",
+    "P08"
+   ],
+   "score": 0.14708527712970199,
+   "margin": 0.03225879580639038,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  },
+  {
+   "id": 36,
+   "ref": null,
+   "top": [
+    "P25",
+    "P30",
+    "P26"
+   ],
+   "score": 0.2141262716634943,
+   "margin": 0.026434386150597622,
+   "correct": false,
+   "teamOK": false,
+   "cos": null,
+   "bm": null,
+   "rrf": null,
+   "filter": 31
+  }
+ ]
+}

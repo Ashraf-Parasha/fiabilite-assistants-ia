@@ -1,0 +1,305 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=11mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr,xcolor,hyperref,tabularx}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{142332}
+\definecolor{sea}{HTML}{006B66}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Bilal Ashraf\quad / \quad Université Côte d’Azur}
+\fancyhead[R]{\small\sffamily Data Science \quad 2026}
+\fancyfoot[L]{\small\sffamily Master en Ingénierie Mathématique}
+\fancyfoot[R]{\small\sffamily \thepage\quad / \quad 15}
+\renewcommand{\footrulewidth}{0.4pt}
+\hypersetup{colorlinks=true,urlcolor=sea,pdfauthor={Bilal Ashraf},pdftitle={Reliability of Artificial Intelligence Assistants}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.085}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\note}[1]{\par\vfill\hrule\medskip{\sffamily\color{sea}#1}\par}
+\newcommand{\fig}[2]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{#2.pdf}}\smallskip}
+\renewcommand{\arraystretch}{1.27}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\large Université Côte d’Azur \hfill 2026--2027}\\[3mm]
+{\sffamily Master en Ingénierie Mathématique}\par\medskip\hrule
+\vspace*{21mm}
+{\raggedright\fontsize{30}{35}\selectfont\bfseries Reliability of Artificial\\Intelligence Assistants\par}
+\medskip{\sffamily\large Course project proposed and supervised by Professor Jean Noël Mattéi, who provided the course data.\par}
+\vspace*{11mm}{\Large Bilal Ashraf}\par
+\vfill
+
+\topic{Research question}
+
+How far can a rail operator automate complaint handling while limiting routing mistakes and unsupported answers?
+
+\topic{Case study}
+
+RailNova is a fictional railway company. This study follows a complaint from intake to final review. It measures routing accuracy, document relevance and the validity of individual claims separately.
+
+\note{Independent, AI-assisted portfolio extension. The author is responsible for the findings and recommendations in this extension.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 02}\par\smallskip{\LARGE\bfseries One journey, three decisions}\par\medskip\hrule\medskip
+
+A passenger paid €80 and reached their destination 75 minutes late. How much should they claim? The question looks like arithmetic, yet two entries in the catalogue mention a refund and lead to very different answers.
+
+\topic{The fact that changes the answer}
+
+The passenger completed the journey. P29 concerns an unused Flex ticket. P28 concerns a late arrival. Under the fictional schedule, 75 minutes falls in the 25 percent bracket.
+
+\[ 60 < 75 < 120 \qquad 80 \times 0.25 = 20\ \text{€}. \]
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Stage & Object of review & Criterion\\\midrule Routing & Compensation team & Correct category\\Retrieval & Presence of P28 & Rank in the list\\Answer & Amount and conditions & Evidence per claim\\\bottomrule\end{tabular}\end{center}
+
+\topic{What Q01 reveals}
+
+Lexical retrieval ranks P29 ahead of P28. The language model receives both and still proposes the full fare. A system can pass a document coverage test and fail the amount check. To understand why, we need the ordered list of documents and a review of each claim in the answer.
+
+\topic{Reading guide}
+
+Pages 3–6 cover historical messages. Pages 7–11 assess retrieval and answers. Pages 12–15 cover the decision threshold, demonstration and replication.
+
+\note{For Q01, the correct rule ranks second. The expected amount is €20. The recorded output proposes €80.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 03}\par\smallskip{\LARGE\bfseries Split by case before training}\par\medskip\hrule\medskip
+
+The instructional corpus contains 1,500 English messages in six categories. One situation can be worded several ways. A random split by row could put two versions of the same situation on opposite sides of the test boundary.
+
+\fig{.95}{tickets}
+
+Each bar counts messages across all partitions. Booking messages are almost twice as common as baggage questions.
+
+\topic{Three splits and two complementary sets}
+
+\begin{center}\small\begin{tabular}{@{}lrrl@{}}\toprule Split & Messages & Groups & Purpose\\\midrule Training & 900 & 90 & Fit parameters\\Validation & 300 & 30 & Choose model and threshold\\Test & 300 & 30 & Measure after selection\\\bottomrule\end{tabular}\end{center}
+
+The script checks that group identifiers are disjoint. Only subject and message enter the classifier. There are 30 procedures, five per team. The 24 retrieval queries form a separate evaluation. Only 21 have an expected reference.
+
+\note{For inference, the relevant unit is the underlying situation. The 300 test messages cover 30 groups.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 04}\par\smallskip{\LARGE\bfseries Giving words a weight}\par\medskip\hrule\medskip
+
+A frequent word such as “train” places a message in context. It does little to distinguish lost luggage from a delay. A useful feature combines frequency within a document with rarity across the collection.
+
+\topic{A worked example}
+
+Consider an illustrative set of 30 documents. For a term that occurs, let $f$ count its occurrences in this document and $n$ count the documents containing it. The retrieval weight uses natural logarithms.
+
+\[ w=(1+\log f)\left(1+\log\frac{31}{1+n}\right),\qquad x=\frac{w}{\|w\|_2}.\]
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Term & $f$ & $n$ & $w$ & $x$\\\midrule train & 2 & 18 & 2.522 & 0.510\\delay & 1 & 5 & 2.642 & 0.534\\compensation & 1 & 2 & 3.335 & 0.674\\\bottomrule\end{tabular}\end{center}
+
+The rarest word outweighs “train” despite its repetition. These counts are illustrative. Page 7 describes the collection actually used to rank procedures.
+
+\topic{Two representations for two objectives}
+
+Document search uses words and adjacent word pairs. The classifier also tests character fragments of length 3 to 5 within word boundaries padded with spaces. Its term frequency remains linear. The vocabulary is fitted afresh on the permitted training data at each stage.
+
+\note{If every term is unknown, the vector is zero. An arbitrary ranking should trigger clarification.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 05}\par\smallskip{\LARGE\bfseries Choosing the right team}\par\medskip\hrule\medskip
+
+The model must select one of six teams. Given a representation $x$, each team $k$ receives a linear score. The softmax transformation makes the scores positive and gives them a sum of one.
+
+\[p_k(x)=\frac{\exp(w_k^\top x+b_k)}{\sum_{j=1}^6\exp(w_j^\top x+b_j)},\qquad \widehat y=\arg\max_k p_k(x).\]
+\topic{Selection criterion}
+
+Logistic regression minimises log loss with an additional quadratic penalty. Regularisation stays fixed at $C=1$ to isolate the representation effect. A common class can conceal weak performance on another team. For each class, precision measures the share of assigned cases that belong there. Recall measures the share of expected cases that reach that team.
+
+\[F_1^{\mathrm{macro}}=\frac16\sum_{k=1}^6\frac{2P_kR_k}{P_k+R_k}.\]
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Representation & Features & Accuracy & Macro F1\\\midrule Words & 701 & 65.0\% & 0.645\\Characters (3 to 5) & 7,309 & 70.7\% & 0.670\\\bottomrule\end{tabular}\end{center}
+
+\topic{Decision on validation data}
+
+Character fragments route 212 of 300 messages correctly, against 195 for words. They can connect some inflected forms. Establishing that mechanism would require a dedicated analysis. After selection, both vocabulary and weights are refitted on all 1,200 non-test messages.
+
+\note{The best validation score still calls for caution in consequential decisions. Page 12 uses the highest score to examine referral to an agent.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 06}\par\smallskip{\LARGE\bfseries Where do misrouted cases go?}\par\medskip\hrule\medskip
+
+The final model uses 8,135 features. It routes 251 of 300 test messages correctly. Macro F1 reaches 0.832. Rows indicate the expected team. Columns use the same letters for the predicted team.
+
+\fig{.79}{matrix}
+
+\topic{Luggage is a particular weakness}
+
+Of 35 claims in row D, 22 reach the correct team and 10 go to booking. Luggage recall is therefore 62.9 percent. Compensation recall is 95 percent with 57 successes out of 60. The average obscures a gap of more than 32 percentage points.
+
+\topic{How to investigate}
+
+The first review would examine the ten D-to-A errors, separating lost property from requests to reserve space for baggage. Two reviewers should label ambiguous cases before any changes.
+
+\note{The change from 70.7 to 83.7 percent spans two splits and two fits. It cannot isolate the effect of adding 300 examples.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 07}\par\smallskip{\LARGE\bfseries Retrieving a procedure}\par\medskip\hrule\medskip
+
+A claim can reach the right team and still receive an unsuitable rule. The second experiment therefore measures whether the reference procedure appears in a ranked list of candidates.
+
+\topic{Building the index}
+
+Inverse frequencies are estimated on 1,200 historical messages and 30 catalogue entries. Features include words and adjacent word pairs from each title and body. Only the 30 procedures are eligible for retrieval. The 24 queries interrogate the index without altering its vocabulary.
+
+\[s(q,d)=\frac{q^\top d}{\|q\|_2\,\|d\|_2}.\]
+After normalisation, a dot product suffices. The angle between vectors falls as their weighted terms overlap. Ties are resolved by ascending identifier.
+
+\topic{Reading the ranking for Q01}
+
+\begin{center}\small\begin{tabular}{@{}cll@{}}\toprule Rank & Entry & Decisive fact\\\midrule 1 & P29 & Unused Flex ticket\\2 & P28 & Completed trip, 75 minutes late\\3 & P19 & Delay of at least 120 minutes\\\bottomrule\end{tabular}\end{center}
+
+The first score is 0.0873. Its magnitude depends on vocabulary size and wording. An arbitrary cut at 0.25 would discard the entire case, including the correct document.
+
+\note{Keeping the first two entries retains P28. Ruling out P29 still requires checking whether the journey took place.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 08}\par\smallskip{\LARGE\bfseries Comparing four strategies}\par\medskip\hrule\medskip
+
+\topic{Open or filtered retrieval}
+
+The first method ranks all procedures by cosine similarity. The second keeps the same ordering within the five entries for the predicted team. It can eliminate a misleading competitor. If the team is wrong it can also remove the only valid entry.
+
+\topic{BM25 and document length}
+
+Here BM25 uses only the procedures. Each distinct query term contributes more as its frequency $f$ rises in an entry, but approaches a limit. The ratio $L$ divides document length by the catalogue average.
+
+\[s=\sum_{t\in q}\log\left(1+\frac{30-n_t+0.5}{n_t+0.5}\right)\frac{2.2 f_t}{f_t+1.2(0.25+0.75L)}.\]
+Here $n_t$ counts entries containing the term. The constants are fixed for the comparison.
+
+\topic{Latent projection}
+
+The last method factorises the TF-IDF matrix, keeping 64 singular directions. Projected vectors are normalised before comparison. This retains about 38.1 percent of measured variance. It may bring together words appearing in related contexts, yet dilute a rare and decisive cue.
+
+Replication uses eight iterations and random seed 42. No external embedding model is downloaded.
+
+\note{BM25 changes the scoring formula, tokenisation and weighting corpus. The comparison concerns complete pipelines.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 09}\par\smallskip{\LARGE\bfseries Measuring useful rank}\par\medskip\hrule\medskip
+
+Ranks $r$ start at one for queries with a reference. Hit@$k$ records whether that reference appears in the first $k$ results. Mean reciprocal rank (MRR) assigns one point to first place, half to second and zero to a removed reference.
+
+\[\mathrm{Hit}@k=\frac{1}{21}\sum_{i=1}^{21}\mathbf{1}(r_i\leq k),\qquad \mathrm{MRR}=\frac{1}{21}\sum_{i=1}^{21}\frac{1}{r_i}.\]
+\fig{.95}{hits}
+
+In chart order, MRR values are 0.905, 0.857, 0.976 and 0.897. BM25 puts the correct entry first in 20 cases. Its only first-place miss is Q01 itself.
+
+\topic{The cost of a rigid filter}
+
+On Q01, filtering promotes P28 to first place. It removes P25 on Q16, involving both a delay and lost property, and P12 on Q21, involving a lost pass. These two exclusions explain the drop from 21 to 19 references in the top three.
+
+\note{Each query represents 4.76 percentage points. These results suggest a candidate for further testing. Three queries without references are considered separately.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 10}\par\smallskip{\LARGE\bfseries When a source is ignored}\par\medskip\hrule\medskip
+
+Retrieval-augmented generation, or RAG, supplies a language model with selected passages to inform an answer. Retrieving the rule, selecting it among its neighbours and preserving its conditions are three separate operations.
+
+\topic{Q01. An inapplicable refund rule}
+
+The recorded answer has access to P29 and P28. Qwen2.5 0.5B Instruct proposes an €80 refund. The passage on cancelling an unused ticket might explain this conclusion, although the model’s internal reasoning remains unknown. The measurable discrepancy is €60 above the expected amount.
+
+\[ \underbrace{80}_{\mathrm{proposition}}-\underbrace{20}_{\mathrm{P28}}=60\ \text{€}.\]
+\topic{Q22. An unsupported promise}
+
+A traveller misses a concert. Neither P29 nor P06, the supplied documents, establishes any obligation for the promoter. The recorded answer nevertheless assigns the refund to that party. A careful answer should explain what the catalogue covers and suggest checking the organiser’s terms.
+
+\topic{Scope of the observation}
+
+Both outputs come from course recordings. Reviewing them exposes two distinct errors. The experiment contains neither repeated draws nor a comparable control condition without retrieved documents.
+
+\note{Two observed failures motivate targeted controls. They cannot establish an overall Qwen error rate.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 11}\par\smallskip{\LARGE\bfseries Checking each claim}\par\medskip\hrule\medskip
+
+A single pass or fail label gives little guidance for revision. A separate set of four teaching drafts illustrates two axes. Does the decision match the expected outcome? Does the available evidence support every consequential claim?
+
+\begin{center}\small\begin{tabular}{@{}lccp{7.3cm}@{}}\toprule Case & Decision & Support & Main reason\\\midrule Q01 & Yes & No & Adds a 48-hour deadline\\Q09 & No & No & Ignores who cancelled\\Q15 & No & Yes & Asks for bicycle details\\Q22 & Yes & Yes & Refers to relevant terms\\\bottomrule\end{tabular}\end{center}
+
+\topic{A correct amount can hide an error}
+
+In the first draft the €20 figure is justified. The procedure contains no promise of payment within 48 hours. Removing the promise fixes that claim. Q09 requires a different line of reasoning. The operator cancelled the train. P30 applies even to Saver fares, while P17 covers voluntary cancellation.
+
+\topic{When caution is incomplete}
+
+For Q15 the supplied context is insufficient for the bicycle question. Requesting clarification avoids inventing facts. Yet P16 exists in the catalogue and could have provided better guidance. A targeted second search should come before asking the customer to repeat information.
+
+\note{These four judgements illustrate a review rubric. The drafts are distinct from the two recorded model outputs on page 10.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 12}\par\smallskip{\LARGE\bfseries Deciding when to defer}\par\medskip\hrule\medskip
+
+Let $s$ be the maximum logistic regression score. A request is routed automatically when $s$ reaches the chosen threshold. Review costs one unit and an automatic error costs five. Review is assumed perfect.
+
+\[C(\tau)=\sum_i \mathbf{1}(s_i<\tau)+5\sum_i\mathbf{1}(s_i\geq\tau,\ \widehat y_i\neq y_i).\]
+\fig{.88}{cost}
+
+On the validation grid with step 0.05, the minimum occurs at 0.35 with 168 reviews and 9 mistakes. At 0.40, one mistake and 209 reviews remain. Just one cost unit separates these options.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Test policy & Automatic & Errors & Reviews & Cost\\\midrule Review all & 0 & 0 & 300 & 300\\Threshold 0.35 & 144 & 5 & 156 & 181\\Route all & 300 & 49 & 0 & 245\\\bottomrule\end{tabular}\end{center}
+
+With the threshold fixed and model refitted, 48 percent of test cases are routed automatically. Of these, 5 out of 144 go to the wrong team, or 3.47 percent. Simulated cost equals $156+5\times5=181$.
+
+\note{This threshold applies only to routing. The cost ratio is hypothetical and should be re-estimated before any real-world trial.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 13}\par\smallskip{\LARGE\bfseries A demonstration you can inspect}\par\medskip\hrule\medskip
+
+The demonstration runs in the browser. Text stays on the device. An index of 30 rewritten French and English entries ranks sources by cosine. This version uses single words only, with weights fitted on the cards for the selected language.
+
+\topic{Test one condition at a time}
+
+For an €80 ticket, changing the arrival delay reveals the schedule boundaries in this exercise. The calculations assume a completed journey and a retrieved rule.
+
+\begin{center}\small\begin{tabular}{@{}rrrl@{}}\toprule Minutes & Rate & Amount & Check\\\midrule 60 & 0\% & €0 & Lower bound\\61 & 25\% & €20 & First band starts\\119 & 25\% & €20 & First band ends\\120 & 50\% & €40 & Second rule\\\bottomrule\end{tabular}\end{center}
+
+\topic{Separate evaluation}
+
+On 21 English queries with a reference, local search places 19 correct entries first and 21 in the top three. Of 36 additional purpose-written test cases, 30 have a reference. Search puts 27 first and 30 in the top three. Six out-of-catalogue cases are excluded from these rates.
+
+Fixed rules produce the draft. The tool flags amounts for review. Negation and complex situations can be misread. The examples help uncover these limitations.
+
+\note{The displayed score measures lexical overlap. It is neither a validity probability nor the routing score on page 12.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 14}\par\smallskip{\LARGE\bfseries How much should be automated?}\par\medskip\hrule\medskip
+
+The evidence supports limited delegation. Retrieval prepares the case file. Routing selects a queue when its score permits. Financial decisions retain a human approval step.
+
+\topic{A decision rule for Q01}
+
+First establish that the journey took place and that the delay refers to arrival. Then verify the bracket, fare paid and presence of supporting evidence. A deterministic calculation produces €20. The remaining steps are to confirm the case and remove unsupported promises about timing.
+
+\topic{Conditions for a follow-up experiment}
+
+A new set of situations should include more out-of-scope requests, negation and multi-issue messages. Two reviewers would assess each response without knowing the retrieval method. Disagreements would be recorded before adjudication.
+
+To isolate retrieval effects, compare identical requests without context, with retrieved context and with the correct source supplied. Statistical resampling should respect groups. Outcomes should include unsupported answers, avoidable refusals and review time.
+
+\topic{Language limitation}
+
+Performance measurements concern English messages. The French interface illustrates the mechanisms and needs an independent French evaluation.
+
+\note{Conclusion. The evidence supports automating case preparation on this corpus. Autonomous refunds would go beyond the available evidence.}
+
+\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 15}\par\smallskip{\LARGE\bfseries Reproducing the calculations}\par\medskip\hrule\medskip
+
+\topic{Public checks}
+
+Install dependencies in an isolated environment at the repository root. Tests use Python and Node.js. The notebook in each language works through the saved outputs.
+
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python analyse.py
+\end{verbatim}
+With Node.js, this reruns the 36 original examples and checks rankings. Without Node.js, only archived results are displayed. The local search implementation lives in the web folder.
+
+\topic{Recomputing from the course corpus}
+
+Holders of the original archive can pass its path as an argument. The script checks groups, fits models and recomputes metrics. Course materials are excluded from the repository.
+
+\begin{verbatim}
+python analyse.py "/path/to/course.zip"
+\end{verbatim}
+\topic{Sources and tools}
+
+Jean Noël Mattéi, RailNova teaching corpus, Université Côte d’Azur. Messages, procedures, queries and recorded outputs. Fictional schedule.
+
+{\small S. Robertson \& H. Zaragoza (2009). \href{https://doi.org/10.1561/1500000019}{\emph{The Probabilistic Relevance Framework: BM25 and Beyond.}} Foundations and Trends in Information Retrieval, 3(4).
+
+P. Lewis et al. (2020). \href{https://arxiv.org/abs/2005.11401}{\emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.}} NeurIPS 33.
+
+Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.24.0\par}
+\note{\href{https://github.com/Ashraf-Parasha/fiabilite-assistants-ia}{GitHub \quad / \quad Ashraf-Parasha/fiabilite-assistants-ia}}
+\end{document}
