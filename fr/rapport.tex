@@ -1,67 +1,98 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,headheight=16pt,headsep=11mm,footskip=13mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr,xcolor,hyperref,tabularx}
+% XeLaTeX / Tectonic. Adaptation du modèle rapport-ash du portfolio.
+% Les quatre figures vectorielles sont placées à côté du fichier .tex.
+\documentclass[11pt,a4paper]{article}
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
-\definecolor{ink}{HTML}{142332}
-\definecolor{sea}{HTML}{006B66}
-\color{ink}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily Bilal Ashraf\quad / \quad Université Côte d’Azur}
-\fancyhead[R]{\small\sffamily Data Science \quad 2026}
-\fancyfoot[L]{\small\sffamily Master en Ingénierie Mathématique}
-\fancyfoot[R]{\small\sffamily \thepage\quad / \quad 15}
-\renewcommand{\footrulewidth}{0.4pt}
-\hypersetup{colorlinks=true,urlcolor=sea,pdfauthor={Bilal Ashraf},pdftitle={Fiabilité des assistants d’intelligence artificielle}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.085}
+\usepackage[a4paper,margin=2.2cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,titlesec,fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Fiabilité des assistants d’intelligence artificielle},pdflang={fr}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
 \setlength{\emergencystretch}{2em}
-\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\large #1}\par\nopagebreak}
-\newcommand{\note}[1]{\par\vfill\hrule\medskip{\sffamily\color{sea}#1}\par}
-\newcommand{\fig}[2]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{#2.pdf}}\smallskip}
-\renewcommand{\arraystretch}{1.27}
+\newcommand{\programme}{Master en Ingénierie Mathématique}
+\newcommand{\university}{Université Côte d’Azur}
+\newcommand{\institution}{\programme\ \textperiodcentered\ \university}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\footnotesize\institution}
+\fancyfoot[R]{\footnotesize\thepage}
+
+\titleformat{\section}[block]{\Large\bfseries}{\thesection.}{0.6em}{}[\vspace{0.1em}\titlerule]
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.25em}{0.4em}
+\newcommand{\reporttitle}[3]{%
+  {\large\bfseries #1}\\[0.15em]
+  {\small\institution}\par
+  \vspace{0.4em}\rule{\linewidth}{0.8pt}\par\vspace{0.8em}
+  \begin{center}
+    {\Large\bfseries #2\par}\vspace{0.4em}
+    {\large\itshape #3\par}\vspace{0.3em}
+    {\small 2026--2027\par}
+  \end{center}
+  \vspace{-0.2em}\rule{\linewidth}{0.4pt}\par\vspace{0.4em}}
+\newcommand{\keybox}[1]{%
+  \par\smallskip\begingroup\setlength{\fboxrule}{0.75pt}\setlength{\fboxsep}{8pt}%
+  \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}\par\endgroup}
+\newcommand{\note}[1]{\par\bigskip\keybox{#1}}
+\newcommand{\fig}[2]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{#2.pdf}}\par\medskip}
+\renewcommand{\arraystretch}{1.4}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.2em}}
+\makeatother
+\renewcommand{\contentsname}{Sommaire}
+
 \begin{document}
-\thispagestyle{empty}
-{\sffamily\large Université Côte d’Azur \hfill 2026--2027}\\[3mm]
-{\sffamily Master en Ingénierie Mathématique}\par\medskip\hrule
-\vspace*{21mm}
-{\raggedright\fontsize{30}{35}\selectfont\bfseries Fiabilité des assistants\\d’intelligence artificielle\par}
-\medskip{\sffamily\large Projet proposé et suivi en cours par le professeur Jean Noël Mattéi. Données fournies dans le cadre de son enseignement.\par}
-\vspace*{11mm}{\Large Bilal Ashraf}\par
-\vfill
+\reporttitle{Bilal Ashraf}
+  {Fiabilité des assistants d’intelligence artificielle}
+  {Projet proposé et suivi en cours par le professeur Jean Noël Mattéi.\\Données fournies dans le cadre de son enseignement.}
 
-\topic{Question de recherche}
+\keybox{\textbf{Question de recherche}\par\smallskip\raggedright Dans quelle mesure peut-on automatiser le traitement des réclamations ferroviaires tout en limitant les erreurs d’orientation et les réponses non justifiées~?}
 
-Dans quelle mesure peut-on automatiser le traitement des réclamations ferroviaires tout en limitant les erreurs d’orientation et les réponses non justifiées ?
+\textbf{Étude de cas.} RailNova est une compagnie fictive. L’étude suit une réclamation depuis son arrivée jusqu’au contrôle de la réponse. Elle mesure séparément la qualité du routage, la pertinence des documents et la validité des affirmations.
 
-\topic{Étude de cas}
+{\setlength{\parskip}{0pt}\linespread{1.18}\selectfont\tableofcontents}
 
-RailNova est une compagnie fictive. L’étude suit une réclamation depuis son arrivée jusqu’au contrôle de la réponse. Elle mesure séparément la qualité du routage, la pertinence des documents et la validité des affirmations.
+\bigskip
+{\small\itshape Extension personnelle pour le portfolio, réalisée avec assistance IA. Les observations et recommandations de cette extension relèvent de son auteur.\par}
+\linespread{1.18}\selectfont
+\setlength{\parskip}{0.68em}
 
-\note{Extension personnelle pour le portfolio, réalisée avec assistance IA. Les observations et recommandations de cette extension relèvent de son auteur.}
+\clearpage
+\section{Un trajet, trois décisions}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 02}\par\smallskip{\LARGE\bfseries Un trajet, trois décisions}\par\medskip\hrule\medskip
+Une personne a payé 80~€ pour son billet et a atteint sa destination avec 75 minutes de retard. Elle veut savoir combien demander. La question semble arithmétique. Pourtant, deux textes du catalogue mentionnent un remboursement et conduisent à des réponses très différentes.
 
-Une personne a payé 80 € pour son billet et a atteint sa destination avec 75 minutes de retard. Elle veut savoir combien demander. La question semble arithmétique. Pourtant, deux textes du catalogue mentionnent un remboursement et conduisent à des réponses très différentes.
-
-\topic{Le fait qui change la réponse}
+\subsection{Le fait qui change la réponse}
 
 Le voyage a eu lieu. La fiche P29 concerne un billet Flex inutilisé. La fiche P28 porte sur le retard à l’arrivée. Dans le barème fictif, 75 minutes se situent dans la tranche à 25 pour cent.
 
 \[ 60 < 75 < 120 \qquad 80 \times 0.25 = 20\ \text{€}. \]
-\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Étape & Objet du contrôle & Critère\\\midrule Orientation & Service indemnisation & Bonne catégorie\\Recherche & Présence de P28 & Rang dans la liste\\Réponse & Montant et conditions & Preuve par affirmation\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Étape & Objet du contrôle & Critère\\
+\midrule
+Orientation & Service indemnisation & Bonne catégorie\\
+Recherche & Présence de P28 & Rang dans la liste\\
+Réponse & Montant et conditions & Preuve par affirmation\\
+\bottomrule
+\end{tabular}\end{center}
 
-\topic{Ce que révèle le cas Q01}
+\subsection{Ce que révèle le cas Q01}
 
 La recherche lexicale classe P29 devant P28. Le modèle de langue reçoit les deux et propose pourtant le prix intégral. On peut donc réussir un test de présence documentaire et échouer sur le montant. Pour comprendre cet écart, il faut conserver la liste ordonnée des fiches et contrôler chaque proposition de la réponse.
 
-\topic{Parcours de lecture}
+\subsection{Parcours de lecture}
 
 Les pages 3 à 6 étudient les messages historiques. Les pages 7 à 11 testent la recherche et les réponses. Les pages 12 à 15 traitent du seuil de décision, du démonstrateur et de la reproduction des calculs.
 
-\note{Pour Q01, la règle correcte arrive au deuxième rang. Le montant attendu est de 20 €. Le montant proposé dans la sortie enregistrée est de 80 €.}
+\note{Pour Q01, la règle correcte arrive au deuxième rang. Le montant attendu est de 20~€. Le montant proposé dans la sortie enregistrée est de 80~€.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 03}\par\smallskip{\LARGE\bfseries Séparer les cas avant d’apprendre}\par\medskip\hrule\medskip
+\clearpage
+\section{Séparer les cas avant d’apprendre}
 
 Le corpus pédagogique contient 1 500 messages en anglais, répartis en six catégories. Une même situation peut donner lieu à plusieurs formulations. Un tirage au hasard ligne par ligne risquerait donc de placer deux variantes du même problème de part et d’autre de la frontière de test.
 
@@ -69,100 +100,132 @@ Le corpus pédagogique contient 1 500 messages en anglais, répartis en six cat�
 
 Chaque barre représente le nombre de messages de la catégorie, toutes partitions confondues. Les réservations sont presque deux fois plus fréquentes que les questions relatives aux bagages.
 
-\topic{Trois partitions et deux jeux complémentaires}
+\subsection{Trois partitions et deux jeux complémentaires}
 
-\begin{center}\small\begin{tabular}{@{}lrrl@{}}\toprule Partition & Messages & Groupes & Usage\\\midrule Apprentissage & 900 & 90 & Estimer les paramètres\\Validation & 300 & 30 & Choisir modèle et seuil\\Test & 300 & 30 & Mesurer après sélection\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrl@{}}\toprule
+Partition & Messages & Groupes & Usage\\
+\midrule
+Apprentissage & 900 & 90 & Estimer les paramètres\\
+Validation & 300 & 30 & Choisir modèle et seuil\\
+Test & 300 & 30 & Mesurer après sélection\\
+\bottomrule
+\end{tabular}\end{center}
 
 Le script vérifie que les identifiants de groupe sont disjoints. Il utilise uniquement le sujet et le message comme entrées. Le catalogue comporte 30 procédures, cinq par service. Les 24 questions documentaires forment une évaluation distincte. Seules 21 ont une référence attendue.
 
 \note{Unité de prudence statistique, le groupe représente une situation. Les 300 messages de test couvrent 30 groupes.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 04}\par\smallskip{\LARGE\bfseries Donner un poids aux mots}\par\medskip\hrule\medskip
+\clearpage
+\section{Donner un poids aux mots}
 
-Un mot fréquent comme « train » situe le domaine du message. Il aide peu à départager un bagage perdu et un retard. Pour privilégier les indices distinctifs, on combine la fréquence dans un texte et la rareté dans le corpus.
+Un mot fréquent comme «~train~» situe le domaine du message. Il aide peu à départager un bagage perdu et un retard. Pour privilégier les indices distinctifs, on combine la fréquence dans un texte et la rareté dans le corpus.
 
-\topic{Un exemple calculable à la main}
+\subsection{Un exemple calculable à la main}
 
 Prenons un petit corpus fictif de 30 documents. Pour un terme présent, on note sa fréquence locale $f$ et le nombre de documents qui le contiennent $n$. Avec un logarithme naturel, le poids utilisé pour la recherche vaut
 
 \[ w=(1+\log f)\left(1+\log\frac{31}{1+n}\right),\qquad x=\frac{w}{\|w\|_2}.\]
-\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Terme & $f$ & $n$ & $w$ & $x$\\\midrule train & 2 & 18 & 2.522 & 0.510\\delay & 1 & 5 & 2.642 & 0.534\\compensation & 1 & 2 & 3.335 & 0.674\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Terme & $f$ & $n$ & $w$ & $x$\\
+\midrule
+train & 2 & 18 & 2.522 & 0.510\\
+delay & 1 & 5 & 2.642 & 0.534\\
+compensation & 1 & 2 & 3.335 & 0.674\\
+\bottomrule
+\end{tabular}\end{center}
 
-Le mot le plus rare pèse ici davantage que « train », pourtant répété. Les valeurs sont pédagogiques. Le corpus effectivement utilisé pour classer les procédures est décrit page 7.
+Le mot le plus rare pèse ici davantage que «~train~», pourtant répété. Les valeurs sont pédagogiques. Le corpus effectivement utilisé pour classer les procédures est décrit page 7.
 
-\topic{Deux représentations pour deux objectifs}
+\subsection{Deux représentations pour deux objectifs}
 
 La recherche documentaire exploite des mots et des paires de mots voisins. Le classifieur teste aussi des fragments de caractères de longueur 3 à 5 à l’intérieur des mots, avec espaces aux frontières. Pour ce dernier, la fréquence locale reste brute. Le vocabulaire est appris à chaque ajustement sur les seules données autorisées.
 
 \note{Quand tous les termes sont inconnus, le vecteur est nul. Un classement arbitraire doit alors déclencher une demande de précision.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 05}\par\smallskip{\LARGE\bfseries Choisir le service destinataire}\par\medskip\hrule\medskip
+\clearpage
+\section{Choisir le service destinataire}
 
 Le modèle doit proposer un service parmi six. Pour une représentation $x$, chaque équipe $k$ reçoit un score linéaire. La transformation softmax rend les scores positifs et fixe leur somme à un.
 
 \[p_k(x)=\frac{\exp(w_k^\top x+b_k)}{\sum_{j=1}^6\exp(w_j^\top x+b_j)},\qquad \widehat y=\arg\max_k p_k(x).\]
-\topic{Critère de choix}
+\subsection{Critère de choix}
 
 La régression logistique minimise une perte logarithmique avec pénalisation quadratique. Une même régularisation $C=1$ est conservée pour isoler l’effet de la représentation. Une prédiction majoritaire peut masquer un service mal reconnu. Pour chaque classe, la précision mesure la part correcte des dossiers reçus et le rappel la part des dossiers attendus effectivement reçus.
 
 \[F_1^{\mathrm{macro}}=\frac16\sum_{k=1}^6\frac{2P_kR_k}{P_k+R_k}.\]
-\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Représentation & Variables & Exactitude & F1 macro\\\midrule Mots & 701 & 65,0\,\% & 0,645\\Caractères (3 à 5) & 7 309 & 70,7\,\% & 0,670\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Représentation & Variables & Exactitude & F1 macro\\
+\midrule
+Mots & 701 & 65,0\,\% & 0,645\\
+Caractères (3 à 5) & 7 309 & 70,7\,\% & 0,670\\
+\bottomrule
+\end{tabular}\end{center}
 
-\topic{Décision prise sur la validation}
+\subsection{Décision prise sur la validation}
 
 Les fragments de caractères orientent correctement 212 messages sur 300, contre 195 pour les mots. Ils peuvent rapprocher certaines formes fléchies. Une analyse dédiée serait nécessaire pour leur attribuer le gain. Après sélection, le vocabulaire et les poids sont réestimés sur les 1 200 messages disponibles hors test.
 
 \note{Le meilleur score de validation reste modeste pour une action engageante. Le score maximal sert à étudier le recours à un agent en page 12.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 06}\par\smallskip{\LARGE\bfseries Où vont les dossiers mal orientés ?}\par\medskip\hrule\medskip
+\clearpage
+\section{Où vont les dossiers mal orientés~?}
 
 Le modèle final emploie 8 135 variables. Sur les 300 messages de test, il en oriente correctement 251. Le F1 macro atteint 0,832. Les lignes ci-dessous indiquent le service attendu. Les colonnes reprennent les mêmes lettres pour le service prédit.
 
-\fig{.79}{matrix}
+\fig{.89}{matrix}
 
-\topic{Le risque se concentre sur les bagages}
+\subsection{Le risque se concentre sur les bagages}
 
 Sur les 35 demandes de la ligne D, 22 parviennent au bon service et 10 sont envoyées aux réservations. Le rappel atteint donc 62,9 pour cent pour les bagages. Pour les indemnisations, il atteint 95 pour cent avec 57 succès sur 60. Une moyenne globale cache un écart de plus de 32 points.
 
-\topic{Comment enquêter}
+\subsection{Comment enquêter}
 
 Sur les dix erreurs D vers A, deux lecteurs pourraient distinguer les pertes d’objets des réservations de places pour les bagages.
 
 \note{Le passage de 70,7 à 83,7 pour cent concerne deux partitions et deux ajustements différents. Il ne mesure pas à lui seul l’effet des 300 exemples ajoutés.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 07}\par\smallskip{\LARGE\bfseries Retrouver une procédure}\par\medskip\hrule\medskip
+\clearpage
+\section{Retrouver une procédure}
 
 Une demande peut relever du bon service et recevoir une règle inadaptée. La seconde expérience mesure donc directement la présence de la procédure de référence dans une liste ordonnée de candidats.
 
-\topic{Construction de l’index}
+\subsection{Construction de l’index}
 
 La fréquence inverse est estimée sur 1 200 messages historiques et les 30 fiches du catalogue. On utilise le titre et le corps de chaque fiche, avec des mots isolés et des paires consécutives. Seules les 30 fiches peuvent être retournées. Les 24 questions servent à interroger cet index sans en modifier le vocabulaire.
 
 \[s(q,d)=\frac{q^\top d}{\|q\|_2\,\|d\|_2}.\]
 Après normalisation, un produit scalaire suffit. L’angle entre les vecteurs diminue quand leurs termes pondérés coïncident. Les ex æquo sont départagés par identifiant croissant.
 
-\topic{Lecture du classement pour Q01}
+\subsection{Lecture du classement pour Q01}
 
-\begin{center}\small\begin{tabular}{@{}cll@{}}\toprule Rang & Fiche & Fait décisif\\\midrule 1 & P29 & Billet Flex inutilisé\\2 & P28 & Trajet effectué, retard de 75 minutes\\3 & P19 & Retard d’au moins 120 minutes\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}cll@{}}\toprule
+Rang & Fiche & Fait décisif\\
+\midrule
+1 & P29 & Billet Flex inutilisé\\
+2 & P28 & Trajet effectué, retard de 75 minutes\\
+3 & P19 & Retard d’au moins 120 minutes\\
+\bottomrule
+\end{tabular}\end{center}
 
 Le premier score vaut 0,0873. Sa grandeur dépend de la taille du vocabulaire et des textes. Une coupure arbitraire à 0,25 aurait écarté le cas entier, y compris le bon document.
 
 \note{Retenir les deux premières fiches conserve P28. Il reste à éliminer P29 en vérifiant si le trajet a été effectué.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 08}\par\smallskip{\LARGE\bfseries Comparer quatre stratégies}\par\medskip\hrule\medskip
+\clearpage
+\section{Comparer quatre stratégies}
 
-\topic{Recherche libre ou filtrée}
+\subsection{Recherche libre ou filtrée}
 
 La première méthode classe toutes les procédures par cosinus. La deuxième reprend le même ordre, mais ne retient que les cinq fiches du service prédit. Elle peut éliminer un concurrent trompeur. Si la catégorie est fausse, elle peut aussi ôter la seule fiche valable.
 
-\topic{BM25 et la longueur des documents}
+\subsection{BM25 et la longueur des documents}
 
 BM25 utilise ici les seules procédures. Pour chaque terme distinct de la question, sa contribution augmente avec sa fréquence $f$ dans la fiche, puis tend vers une limite. Le facteur $L$ rapporte la longueur du document à la moyenne du catalogue.
 
 \[s=\sum_{t\in q}\log\left(1+\frac{30-n_t+0.5}{n_t+0.5}\right)\frac{2.2 f_t}{f_t+1.2(0.25+0.75L)}.\]
 Le paramètre $n_t$ compte les fiches contenant le terme. Les constantes sont fixées avant comparaison.
 
-\topic{Projection latente}
+\subsection{Projection latente}
 
 La dernière méthode factorise la matrice TF-IDF et conserve 64 directions singulières. Les vecteurs projetés sont normalisés avant comparaison. Cette réduction conserve environ 38,1 pour cent de la variance mesurée. Elle peut rapprocher des termes qui apparaissent dans des contextes voisins, mais aussi atténuer un indice rare et décisif.
 
@@ -170,7 +233,8 @@ Pour reproduire cette projection, le calcul utilise huit itérations et la grain
 
 \note{BM25 change à la fois la formule, la segmentation et le corpus de pondération. La comparaison porte sur les chaînes de traitement complètes.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 09}\par\smallskip{\LARGE\bfseries Mesurer le rang utile}\par\medskip\hrule\medskip
+\clearpage
+\section{Mesurer le rang utile}
 
 Pour une question avec référence, le rang $r$ compte à partir de un. Hit@$k$ indique si la référence figure dans les $k$ premiers résultats. Le rang réciproque moyen (MRR) donne un point au premier rang, un demi au deuxième et zéro à une référence éliminée.
 
@@ -179,73 +243,100 @@ Pour une question avec référence, le rang $r$ compte à partir de un. Hit@$k$ 
 
 Dans l’ordre de la figure, les MRR valent 0,905, 0,857, 0,976 et 0,897. BM25 retrouve la bonne procédure en premier dans 20 cas. Sa seule erreur de premier rang est précisément Q01.
 
-\topic{Le coût d’un filtre rigide}
+\subsection{Le coût d’un filtre rigide}
 
 Sur Q01, le filtre fait remonter P28 en tête. En revanche, il retire P25 sur Q16, qui associe retard et objet perdu, et P12 sur Q21, qui concerne un titre perdu. Ces deux exclusions expliquent le passage de 21 à 19 références retrouvées parmi les trois premiers résultats.
 
 \note{Chaque question représente 4,76 points. Ces résultats suggèrent un choix à tester sur de nouveaux cas. Les trois demandes sans référence sont analysées séparément.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 10}\par\smallskip{\LARGE\bfseries Quand la source est ignorée}\par\medskip\hrule\medskip
+\clearpage
+\section{Quand la source est ignorée}
 
 La génération augmentée par recherche documentaire, ou RAG, fournit à un modèle de langue des extraits choisis pour éclairer sa réponse. Retrouver la procédure, la sélectionner parmi ses voisines et rester fidèle à ses conditions constituent trois opérations distinctes.
 
-\topic{Q01. Une règle de remboursement inapplicable}
+\subsection{Q01. Une règle de remboursement inapplicable}
 
-L’entrée de la réponse enregistrée contient P29 et P28. Le modèle Qwen2.5 0.5B Instruct propose de rembourser 80 €. Le texte sur l’annulation d’un billet inutilisé pourrait expliquer cette conclusion, mais le mécanisme interne du modèle reste inconnu. L’écart mesurable est de 60 € par rapport au montant prévu.
+L’entrée de la réponse enregistrée contient P29 et P28. Le modèle Qwen2.5 0.5B Instruct propose de rembourser 80~€. Le texte sur l’annulation d’un billet inutilisé pourrait expliquer cette conclusion, mais le mécanisme interne du modèle reste inconnu. L’écart mesurable est de 60~€ par rapport au montant prévu.
 
 \[ \underbrace{80}_{\mathrm{proposition}}-\underbrace{20}_{\mathrm{P28}}=60\ \text{€}.\]
-\topic{Q22. Une promesse sans fondement}
+\subsection{Q22. Une promesse sans fondement}
 
 Un voyageur rate un concert. Les documents transmis, P29 et P06, ne définissent aucune obligation du promoteur. La réponse enregistrée attribue pourtant le remboursement à ce dernier. La réponse prudente consiste à préciser les limites du catalogue et à inviter le voyageur à vérifier les conditions de l’organisateur.
 
-\topic{Portée de l’observation}
+\subsection{Portée de l’observation}
 
 Les deux sorties sont issues des enregistrements fournis en cours. Leur lecture met en évidence deux erreurs différentes. L’expérience ne contient ni tirages répétés ni condition témoin comparable sans documents.
 
 \note{Deux échecs observés motivent des contrôles ciblés. Ils ne permettent pas d’estimer une fréquence générale d’erreur de Qwen.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 11}\par\smallskip{\LARGE\bfseries Contrôler chaque affirmation}\par\medskip\hrule\medskip
+\clearpage
+\section{Contrôler chaque affirmation}
 
-Un contrôle binaire de la réponse entière fournit peu d’indications pour la corriger. Une seconde série de quatre brouillons pédagogiques permet de distinguer deux axes. La décision correspond-elle à la solution attendue ? Chaque affirmation engageante est-elle couverte par les éléments disponibles ?
+Un contrôle binaire de la réponse entière fournit peu d’indications pour la corriger. Une seconde série de quatre brouillons pédagogiques permet de distinguer deux axes. La décision correspond-elle à la solution attendue~? Chaque affirmation engageante est-elle couverte par les éléments disponibles~?
 
-\begin{center}\small\begin{tabular}{@{}lccp{7.3cm}@{}}\toprule Cas & Décision & Appui & Motif principal\\\midrule Q01 & Oui & Non & Délai de 48 heures ajouté\\Q09 & Non & Non & Auteur de l’annulation ignoré\\Q15 & Non & Oui & Précision demandée sur le vélo\\Q22 & Oui & Oui & Renvoi prudent aux conditions\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lccp{7.3cm}@{}}\toprule
+Cas & Décision & Appui & Motif principal\\
+\midrule
+Q01 & Oui & Non & Délai de 48 heures ajouté\\
+Q09 & Non & Non & Auteur de l’annulation ignoré\\
+Q15 & Non & Oui & Précision demandée sur le vélo\\
+Q22 & Oui & Oui & Renvoi prudent aux conditions\\
+\bottomrule
+\end{tabular}\end{center}
 
-\topic{Une bonne somme peut cacher une erreur}
+\subsection{Une bonne somme peut cacher une erreur}
 
-Dans le premier brouillon, les 20 € sont justifiés. La promesse d’un règlement sous 48 heures est absente de la procédure. Il suffit de supprimer cette promesse. Dans Q09, il faut reprendre le raisonnement. La compagnie a annulé le train. La fiche P30 s’applique même au tarif Saver, alors que P17 traite une annulation volontaire.
+Dans le premier brouillon, les 20~€ sont justifiés. La promesse d’un règlement sous 48 heures est absente de la procédure. Il suffit de supprimer cette promesse. Dans Q09, il faut reprendre le raisonnement. La compagnie a annulé le train. La fiche P30 s’applique même au tarif Saver, alors que P17 traite une annulation volontaire.
 
-\topic{Quand la prudence est incomplète}
+\subsection{Quand la prudence est incomplète}
 
 Dans Q15, le contexte transmis ne suffit pas pour le vélo. Demander des précisions évite une invention. Mais la procédure P16 existe dans le catalogue et aurait permis de mieux orienter la personne. Une seconde recherche ciblée est préférable avant de lui redemander les mêmes informations.
 
 \note{Ces quatre jugements illustrent une grille de lecture. Ils portent sur des brouillons distincts des deux sorties enregistrées étudiées page 10.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 12}\par\smallskip{\LARGE\bfseries Décider quand passer la main}\par\medskip\hrule\medskip
+\clearpage
+\section{Décider quand passer la main}
 
 Soit $s$ le score maximal de la régression logistique. Une demande est orientée automatiquement si $s$ atteint le seuil choisi. Chaque dossier relu coûte une unité et chaque erreur automatique en coûte cinq. La relecture est supposée parfaite.
 
 \[C(\tau)=\sum_i \mathbf{1}(s_i<\tau)+5\sum_i\mathbf{1}(s_i\geq\tau,\ \widehat y_i\neq y_i).\]
-\fig{.88}{cost}
+\fig{.95}{cost}
 
 Sur la grille de validation de pas 0,05, le minimum est atteint à 0,35 avec 168 relectures et 9 erreurs. À 0,40, il reste une erreur et 209 relectures. Une seule unité de coût sépare ces options.
 
-\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Politique sur le test & Automatiques & Erreurs & Relectures & Coût\\\midrule Tout relire & 0 & 0 & 300 & 300\\Seuil 0,35 & 144 & 5 & 156 & 181\\Tout orienter & 300 & 49 & 0 & 245\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Politique sur le test & Automatiques & Erreurs & Relectures & Coût\\
+\midrule
+Tout relire & 0 & 0 & 300 & 300\\
+Seuil 0,35 & 144 & 5 & 156 & 181\\
+Tout orienter & 300 & 49 & 0 & 245\\
+\bottomrule
+\end{tabular}\end{center}
 
 Une fois le seuil fixé et le modèle réajusté, 48 pour cent des demandes de test sont orientées automatiquement. Parmi elles, 5 sur 144 sont mal dirigées, soit 3,47 pour cent. Le coût simulé vaut $156+5\times5=181$.
 
 \note{Ce seuil concerne le routage uniquement. Le rapport de coûts est hypothétique. Une organisation devrait le réestimer avant toute expérimentation réelle.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 13}\par\smallskip{\LARGE\bfseries Une démonstration vérifiable}\par\medskip\hrule\medskip
+\clearpage
+\section{Une démonstration vérifiable}
 
 Le démonstrateur fonctionne dans le navigateur. Les messages saisis restent sur l’appareil. Un index de 30 fiches reformulées en français et en anglais classe les sources par cosinus. Le calcul porte ici sur les mots seuls, avec pondération apprise sur les fiches de la langue choisie.
 
-\topic{Tester une condition à la fois}
+\subsection{Tester une condition à la fois}
 
-Pour un billet de 80 €, modifier le retard d’arrivée permet d’observer les bornes du barème de cet exercice. Les calculs ci-dessous supposent un trajet effectué et une règle retrouvée.
+Pour un billet de 80~€, modifier le retard d’arrivée permet d’observer les bornes du barème de cet exercice. Les calculs ci-dessous supposent un trajet effectué et une règle retrouvée.
 
-\begin{center}\small\begin{tabular}{@{}rrrl@{}}\toprule Minutes & Taux & Montant & Contrôle\\\midrule 60 & 0\,\% & 0 € & Borne inférieure\\61 & 25\,\% & 20 € & Entrée dans la tranche\\119 & 25\,\% & 20 € & Fin de tranche\\120 & 50\,\% & 40 € & Seconde règle\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}rrrl@{}}\toprule
+Minutes & Taux & Montant & Contrôle\\
+\midrule
+60 & 0\,\% & 0~€ & Borne inférieure\\
+61 & 25\,\% & 20~€ & Entrée dans la tranche\\
+119 & 25\,\% & 20~€ & Fin de tranche\\
+120 & 50\,\% & 40~€ & Seconde règle\\
+\bottomrule
+\end{tabular}\end{center}
 
-\topic{Évaluation distincte}
+\subsection{Évaluation distincte}
 
 Sur les 21 questions anglaises avec référence, le moteur local place 19 bonnes fiches en tête et 21 dans les trois premières. Sur 36 exemples supplémentaires rédigés pour les tests, 30 ont une référence. Le moteur en place 27 en tête et 30 dans les trois premières. Les six questions hors catalogue ne participent pas à ces taux.
 
@@ -253,29 +344,31 @@ Le texte proposé est produit par des règles fixes. L’outil demande une relec
 
 \note{Le score affiché mesure une proximité lexicale. Il ne représente ni une probabilité de validité ni le score du modèle de routage de la page 12.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 14}\par\smallskip{\LARGE\bfseries Quelle automatisation retenir ?}\par\medskip\hrule\medskip
+\clearpage
+\section{Quelle automatisation retenir~?}
 
 Les résultats appuient une délégation limitée. La recherche prépare les éléments du dossier. Le routage choisit une file de traitement lorsque son score le permet. Toute décision financière conserve une étape de validation humaine.
 
-\topic{Une règle de décision pour Q01}
+\subsection{Une règle de décision pour Q01}
 
-Le système doit d’abord établir que le voyage a eu lieu et que le retard est mesuré à l’arrivée. Ensuite il vérifie la tranche applicable, le prix effectivement payé et la présence de la source. Une opération déterministe calcule 20 €. Il reste à faire confirmer le dossier et à supprimer toute promesse de délai dépourvue de justification.
+Le système doit d’abord établir que le voyage a eu lieu et que le retard est mesuré à l’arrivée. Ensuite il vérifie la tranche applicable, le prix effectivement payé et la présence de la source. Une opération déterministe calcule 20~€. Il reste à faire confirmer le dossier et à supprimer toute promesse de délai dépourvue de justification.
 
-\topic{Conditions d’une nouvelle expérience}
+\subsection{Conditions d’une nouvelle expérience}
 
 Il faudrait réserver un ensemble inédit de situations, avec davantage de demandes hors catalogue, de négations et de problèmes multiples. Deux annotateurs jugeraient les réponses sans connaître le moteur utilisé. Les désaccords seraient consignés avant arbitrage.
 
 Pour isoler l’effet de la recherche, on comparerait les mêmes demandes avec et sans contexte puis avec la source correcte imposée. L’échantillonnage statistique respecterait les groupes. Les indicateurs incluraient les réponses injustifiées, les refus évitables et le temps de vérification.
 
-\topic{Limite linguistique}
+\subsection{Limite linguistique}
 
 Les mesures de performance concernent des messages anglais. L’interface française permet d’explorer les mécanismes. Son évaluation exige un corpus francophone indépendant.
 
 \note{Conclusion. Automatiser la préparation des dossiers paraît défendable sur ce corpus. Autoriser seul un remboursement dépasserait les preuves disponibles.}
 
-\clearpage{\sffamily\color{sea} RAILNOVA \quad / \quad 15}\par\smallskip{\LARGE\bfseries Reproduire les calculs}\par\medskip\hrule\medskip
+\clearpage
+\section{Reproduire les calculs}
 
-\topic{Vérification publique}
+\subsection{Vérification publique}
 
 À la racine du dépôt, installer les dépendances dans un environnement isolé. Le test utilise Python et Node.js. Le carnet de chaque langue reprend les calculs à partir des sorties enregistrées.
 
@@ -285,21 +378,21 @@ python analyse.py
 \end{verbatim}
 Avec Node.js, la commande rejoue les 36 exemples originaux et vérifie les classements. Sans Node.js, elle affiche seulement les résultats archivés. Le code du moteur local se trouve dans le dossier web.
 
-\topic{Recalcul à partir du corpus de cours}
+\subsection{Recalcul à partir du corpus de cours}
 
 Les détenteurs de l’archive originale peuvent passer son chemin en argument. Le script contrôle les groupes, ajuste les modèles et recalcule les métriques. Les documents distribués en cours restent hors du dépôt.
 
 \begin{verbatim}
 python analyse.py "/path/to/course.zip"
 \end{verbatim}
-\topic{Sources et outils}
+\subsection{Sources et outils}
 
-Jean Noël Mattéi, corpus pédagogique RailNova, Université Côte d’Azur. Messages, procédures, questions et sorties enregistrées. Barème fictif.
+Corpus pédagogique RailNova, Université Côte d’Azur. Messages, procédures, questions et sorties enregistrées. Barème fictif.
 
 {\small S. Robertson \& H. Zaragoza (2009). \href{https://doi.org/10.1561/1500000019}{\emph{The Probabilistic Relevance Framework: BM25 and Beyond.}} Foundations and Trends in Information Retrieval, 3(4).
 
 P. Lewis et al. (2020). \href{https://arxiv.org/abs/2005.11401}{\emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.}} NeurIPS 33.
 
 Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.24.0\par}
-\note{\href{https://github.com/Ashraf-Parasha/fiabilite-assistants-ia}{GitHub \quad / \quad Ashraf-Parasha/fiabilite-assistants-ia}}
+\note{\href{https://github.com/Ashraf-Parasha/fiabilite-assistants-ia}{GitHub \quad / \quad fiabilite-assistants-ia}}
 \end{document}
