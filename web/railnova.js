@@ -405,13 +405,21 @@ function analyse(text,lang='fr',threshold=.25){
  const fail=(reason)=>({shown,reason,pass:false,answer:L('Je ne peux pas établir de réponse fiable avec ces seuls éléments. Un agent doit vérifier la demande.','I cannot establish a reliable answer from this information alone. An agent should review the request.'),category:best.score?best.category:null});
  if(!best.score||/concert|hotel|assurance|insurance|vaccin|passeport|passport|avion|flight|chien|\bdog\b|promoter|visa\b/.test(norm))
     return fail(L('Sujet hors du catalogue ou vocabulaire insuffisant.','Outside the catalogue or insufficient vocabulary.'));
- const times=[...norm.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:min(?:ute)?s?\b|mn\b)/g)];
- const fares=[...norm.matchAll(/(?:eur(?:os?)?\s*|€\s*)(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os?)?\b)/g)];
- if(/\b(retard|late|delay|delayed)\b/.test(norm)&&/indem|compens|montant|how much|combien|€|\beur/.test(norm)){
-   if(fares.length!==1||times.length!==1||/\b(departure|depart|concert|annul|cancel|train suppression|moins|environ|about|almost|over|under)\b|\d\s*h/.test(norm))
-      return fail(L('Préciser le retard réel à l’arrivée en minutes et le prix payé en euros.','Confirm the actual arrival delay in minutes and the fare paid in euros.'));
+ // Never infer that a trip took place from a quoted delay or a price alone.
+ const financial=/indem|compens|montant|how much|combien|€|\beur/.test(norm);
+ if(/\b(retards?|late|delays?|delayed)\b/.test(norm)&&financial){
+   const arrived=/\b(arrivee?s?|arrived|arrival|destination|reached)\b/.test(norm);
+   const uncertain=/\b(pas|jamais|sans|aucun|aucune|non|ni|renonce|rate|manque|inutilise\w*|annul\w*|supprim\w*|suppression|cancel\w*|unused|missed|never|not|no|without|didn['’]t|wasn['’]t|haven['’]t|couldn['’]t|could|would)\b/.test(norm);
+   const forecast=/\b(prevu\w*|prevoi\w*|estime\w*|annonce\w*|attendu\w*|sera|arriver\w*|devrait|possible|si|if|will|may|expected|expect\w*|estimated|forecast|predicted|scheduled|announced|on time|heure)\b/.test(norm);
+   const review=L('Confirmer que le trajet a eu lieu et préciser le retard constaté à l’arrivée et le prix payé.','Confirm that the trip took place, the actual arrival delay and the fare paid.');
+   if(!arrived||uncertain||forecast)return fail(review);
+   // Avoid reading only the last digits of a grouped or malformed amount.
+   if(/\d[\s'’.,]+\d{3}\b|\d[.,]\d+[.,]\d|\d[.,]\d{3,}|[-−]\s*\d/.test(norm))return fail(review);
+   const times=[...norm.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:min(?:ute)?s?\b|mn\b)/g)];
+   const fares=[...norm.matchAll(/(?:eur(?:os?)?\s*|€\s*)(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os?)?\b)/g)];
+   if(fares.length!==1||times.length!==1||/\b(departure|depart|moins|plus de|environ|about|almost|over|under)\b|\d\s*h/.test(norm))return fail(review);
    const d=Number(times[0][1].replace(',','.')),price=Number((fares[0][1]||fares[0][2]).replace(',','.'));
-   if(!Number.isInteger(d)||d>1440||!(price>0&&price<10000)||/[-−]\s*\d/.test(norm))return fail(L('Valeurs à vérifier.','Check the input values.'));
+   if(!Number.isInteger(d)||d>1440||!(price>0&&price<10000))return fail(review);
    const needed=d>=120?'P19':'P28',rate=d>=120 ? .5 : d>60 ? .25 : 0;
    if(!shown.some(r=>r.id===needed&&r.score>0))return fail(L('La règle de calcul manque dans les trois fiches.','The required rule is missing from the shortlist.'));
    const amount=(Math.round(Math.round(price*100)*rate)/100).toLocaleString(fr?'fr-FR':'en-GB',{style:'currency',currency:'EUR'});

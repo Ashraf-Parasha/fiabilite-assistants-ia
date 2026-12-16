@@ -19,4 +19,31 @@ for(const [lang,rows] of Object.entries(questions)){
    assert.equal(decision.pass,false);
  }
 }
-console.log('Bilingual examples and boundary checks passed.');
+const reviewOnly={
+ fr:[
+  "Je n’ai pas pris le train. "+questions.fr[0],
+  "Mon train a été annulé après 75 minutes de retard à l’arrivée. J’ai payé 80 €.",
+  "On prévoit 75 minutes de retard à l’arrivée. J’ai payé 80 €.",
+  "Je suis arrivé à l’heure malgré 75 minutes de retard. J’ai payé 80 €.",
+  questions.fr[0].replace('80 €','1 080 €'),
+  questions.fr[0].replace('75 minutes','1 h 15'),
+  "J’ai payé 80 €. Le train a 75 minutes de retard."
+ ],
+ en:[
+  "I did not take the train. "+questions.en[0],
+  "My train was cancelled. "+questions.en[0],
+  "The expected arrival delay is 75 minutes. I paid EUR 80.",
+  "I arrived on time after a 75 minute delay. I paid EUR 80.",
+  questions.en[0].replace('EUR 80','EUR 1,080'),
+  questions.en[0].replace('75 minutes','1 h 15'),
+  "75 minutes late. I paid EUR 80."
+ ]
+};
+for(const [lang,rows] of Object.entries(reviewOnly)){
+ for(const q of rows){
+   const r=engine.analyse(q,lang);
+   assert.equal(r.pass,false,q);
+   assert.doesNotMatch(r.answer,/€|EUR|%|P28|P19/,q);
+ }
+}
+console.log('Bilingual examples, boundaries and 14 ambiguous or disputed claims passed.');

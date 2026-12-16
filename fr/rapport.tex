@@ -55,14 +55,6 @@
 
 \textbf{Étude de cas.} RailNova est une compagnie fictive. L’étude suit une réclamation depuis son arrivée jusqu’au contrôle de la réponse. Elle mesure séparément la qualité du routage, la pertinence des documents et la validité des affirmations.
 
-{\setlength{\parskip}{0pt}\linespread{1.18}\selectfont\tableofcontents}
-
-\bigskip
-{\small\itshape Extension personnelle pour le portfolio, réalisée avec assistance IA. Les observations et recommandations de cette extension relèvent de son auteur.\par}
-\linespread{1.18}\selectfont
-\setlength{\parskip}{0.68em}
-
-\clearpage
 \section{Un trajet, trois décisions}
 
 Une personne a payé 80~€ pour son billet et a atteint sa destination avec 75 minutes de retard. Elle veut savoir combien demander. La question semble arithmétique. Pourtant, deux textes du catalogue mentionnent un remboursement et conduisent à des réponses très différentes.
@@ -81,16 +73,11 @@ Réponse & Montant et conditions & Preuve par affirmation\\
 \bottomrule
 \end{tabular}\end{center}
 
-\subsection{Ce que révèle le cas Q01}
-
-La recherche lexicale classe P29 devant P28. Le modèle de langue reçoit les deux et propose pourtant le prix intégral. On peut donc réussir un test de présence documentaire et échouer sur le montant. Pour comprendre cet écart, il faut conserver la liste ordonnée des fiches et contrôler chaque proposition de la réponse.
-
-\subsection{Parcours de lecture}
-
-Les pages 3 à 6 étudient les messages historiques. Les pages 7 à 11 testent la recherche et les réponses. Les pages 12 à 15 traitent du seuil de décision, du démonstrateur et de la reproduction des calculs.
-
 \note{Pour Q01, la règle correcte arrive au deuxième rang. Le montant attendu est de 20~€. Le montant proposé dans la sortie enregistrée est de 80~€.}
 
+\medskip {\small\itshape Extension personnelle pour le portfolio, réalisée avec assistance IA. Les observations et recommandations de cette extension relèvent de son auteur.\par}
+\linespread{1.13}\selectfont
+\setlength{\parskip}{0.59em}
 \clearpage
 \section{Séparer les cas avant d’apprendre}
 
@@ -114,7 +101,6 @@ Test & 300 & 30 & Mesurer après sélection\\
 Le script vérifie que les identifiants de groupe sont disjoints. Il utilise uniquement le sujet et le message comme entrées. Le catalogue comporte 30 procédures, cinq par service. Les 24 questions documentaires forment une évaluation distincte. Seules 21 ont une référence attendue.
 
 \note{Unité de prudence statistique, le groupe représente une situation. Les 300 messages de test couvrent 30 groupes.}
-
 \clearpage
 \section{Donner un poids aux mots}
 
@@ -134,14 +120,15 @@ compensation & 1 & 2 & 3.335 & 0.674\\
 \bottomrule
 \end{tabular}\end{center}
 
-Le mot le plus rare pèse ici davantage que «~train~», pourtant répété. Les valeurs sont pédagogiques. Le corpus effectivement utilisé pour classer les procédures est décrit page 7.
+Le poids de «~compensation~» dépasse celui de «~train~», pourtant répété. Cet exemple illustre le calcul sur trois termes.
 
-\subsection{Deux représentations pour deux objectifs}
+\subsection{Du message à la procédure}
 
-La recherche documentaire exploite des mots et des paires de mots voisins. Le classifieur teste aussi des fragments de caractères de longueur 3 à 5 à l’intérieur des mots, avec espaces aux frontières. Pour ce dernier, la fréquence locale reste brute. Le vocabulaire est appris à chaque ajustement sur les seules données autorisées.
+Pour la recherche, on estime les poids sur les 1\,200 messages hors test et les 30 fiches. Le titre et le texte de chaque fiche sont indexés en mots et paires de mots. Les 24 questions restent à part. Seules les fiches apparaissent dans le classement.
 
-\note{Quand tous les termes sont inconnus, le vecteur est nul. Un classement arbitraire doit alors déclencher une demande de précision.}
+Après normalisation, le cosinus des vecteurs de la question $q$ et du document $d$ est le produit scalaire $q^\top d$. Sur Q01, la recherche TF-IDF classe P29 (billet inutilisé) devant P28 (retard à l’arrivée), puis P19 (deux heures ou plus). Il faut vérifier que le voyage a eu lieu pour écarter P29.
 
+\note{Pour orienter les demandes, le classifieur teste aussi des fragments de 3 à 5 caractères à l’intérieur des mots, espaces aux frontières inclus. Il utilise alors les fréquences brutes.}
 \clearpage
 \section{Choisir le service destinataire}
 
@@ -165,8 +152,7 @@ Caractères (3 à 5) & 7 309 & 70,7\,\% & 0,670\\
 
 Les fragments de caractères orientent correctement 212 messages sur 300, contre 195 pour les mots. Ils peuvent rapprocher certaines formes fléchies. Une analyse dédiée serait nécessaire pour leur attribuer le gain. Après sélection, le vocabulaire et les poids sont réestimés sur les 1 200 messages disponibles hors test.
 
-\note{Le meilleur score de validation reste modeste pour une action engageante. Le score maximal sert à étudier le recours à un agent en page 12.}
-
+\note{Le meilleur score de validation reste modeste pour une action engageante. Le score maximal sert à étudier le recours à un agent en page 9.}
 \clearpage
 \section{Où vont les dossiers mal orientés~?}
 
@@ -183,72 +169,22 @@ Sur les 35 demandes de la ligne D, 22 parviennent au bon service et 10 sont envo
 Sur les dix erreurs D vers A, deux lecteurs pourraient distinguer les pertes d’objets des réservations de places pour les bagages.
 
 \note{Le passage de 70,7 à 83,7 pour cent concerne deux partitions et deux ajustements différents. Il ne mesure pas à lui seul l’effet des 300 exemples ajoutés.}
-
-\clearpage
-\section{Retrouver une procédure}
-
-Une demande peut relever du bon service et recevoir une règle inadaptée. La seconde expérience mesure donc directement la présence de la procédure de référence dans une liste ordonnée de candidats.
-
-\subsection{Construction de l’index}
-
-La fréquence inverse est estimée sur 1 200 messages historiques et les 30 fiches du catalogue. On utilise le titre et le corps de chaque fiche, avec des mots isolés et des paires consécutives. Seules les 30 fiches peuvent être retournées. Les 24 questions servent à interroger cet index sans en modifier le vocabulaire.
-
-\[s(q,d)=\frac{q^\top d}{\|q\|_2\,\|d\|_2}.\]
-Après normalisation, un produit scalaire suffit. L’angle entre les vecteurs diminue quand leurs termes pondérés coïncident. Les ex æquo sont départagés par identifiant croissant.
-
-\subsection{Lecture du classement pour Q01}
-
-\begin{center}\begin{tabular}{@{}cll@{}}\toprule
-Rang & Fiche & Fait décisif\\
-\midrule
-1 & P29 & Billet Flex inutilisé\\
-2 & P28 & Trajet effectué, retard de 75 minutes\\
-3 & P19 & Retard d’au moins 120 minutes\\
-\bottomrule
-\end{tabular}\end{center}
-
-Le premier score vaut 0,0873. Sa grandeur dépend de la taille du vocabulaire et des textes. Une coupure arbitraire à 0,25 aurait écarté le cas entier, y compris le bon document.
-
-\note{Retenir les deux premières fiches conserve P28. Il reste à éliminer P29 en vérifiant si le trajet a été effectué.}
-
 \clearpage
 \section{Comparer quatre stratégies}
 
-\subsection{Recherche libre ou filtrée}
+TF-IDF classe les 30 fiches par similarité. Sa variante filtrée conserve les cinq fiches du service prédit. Sur Q01, ce filtre place P28 en tête. Sur Q16 et Q21, il élimine les bonnes fiches P25 et P12.
 
-La première méthode classe toutes les procédures par cosinus. La deuxième reprend le même ordre, mais ne retient que les cinq fiches du service prédit. Elle peut éliminer un concurrent trompeur. Si la catégorie est fausse, elle peut aussi ôter la seule fiche valable.
+BM25 pondère chaque terme selon sa rareté et la longueur de la fiche. Les répétitions ont un effet décroissant. Ici, seuls les 30 documents servent au calcul des poids ($k_1=1{,}2$, $b=0{,}75$). La projection LSA réduit la matrice TF-IDF à 64 dimensions et conserve 38,1\,\% de la variance (huit itérations, graine 42).
 
-\subsection{BM25 et la longueur des documents}
+\subsection{La bonne règle arrive-t-elle en tête~?}
 
-BM25 utilise ici les seules procédures. Pour chaque terme distinct de la question, sa contribution augmente avec sa fréquence $f$ dans la fiche, puis tend vers une limite. Le facteur $L$ rapporte la longueur du document à la moyenne du catalogue.
+Pour les 21 questions avec référence, on compte les succès au premier rang et dans les trois premiers. Le rang réciproque moyen (MRR) attribue $1/r$ au rang $r$ et zéro si le filtre élimine la référence.
 
-\[s=\sum_{t\in q}\log\left(1+\frac{30-n_t+0.5}{n_t+0.5}\right)\frac{2.2 f_t}{f_t+1.2(0.25+0.75L)}.\]
-Le paramètre $n_t$ compte les fiches contenant le terme. Les constantes sont fixées avant comparaison.
+\fig{.91}{hits}
 
-\subsection{Projection latente}
+Dans l’ordre du graphique, les MRR valent 0,905, 0,857, 0,976 et 0,897. BM25 place la bonne fiche en tête dans 20 cas sur 21. Sa seule erreur concerne Q01, où P19 devance P28. Chaque question pèse 4,76 points de pourcentage.
 
-La dernière méthode factorise la matrice TF-IDF et conserve 64 directions singulières. Les vecteurs projetés sont normalisés avant comparaison. Cette réduction conserve environ 38,1 pour cent de la variance mesurée. Elle peut rapprocher des termes qui apparaissent dans des contextes voisins, mais aussi atténuer un indice rare et décisif.
-
-Pour reproduire cette projection, le calcul utilise huit itérations et la graine 42. Aucune représentation externe n’est téléchargée.
-
-\note{BM25 change à la fois la formule, la segmentation et le corpus de pondération. La comparaison porte sur les chaînes de traitement complètes.}
-
-\clearpage
-\section{Mesurer le rang utile}
-
-Pour une question avec référence, le rang $r$ compte à partir de un. Hit@$k$ indique si la référence figure dans les $k$ premiers résultats. Le rang réciproque moyen (MRR) donne un point au premier rang, un demi au deuxième et zéro à une référence éliminée.
-
-\[\mathrm{Hit}@k=\frac{1}{21}\sum_{i=1}^{21}\mathbf{1}(r_i\leq k),\qquad \mathrm{MRR}=\frac{1}{21}\sum_{i=1}^{21}\frac{1}{r_i}.\]
-\fig{.95}{hits}
-
-Dans l’ordre de la figure, les MRR valent 0,905, 0,857, 0,976 et 0,897. BM25 retrouve la bonne procédure en premier dans 20 cas. Sa seule erreur de premier rang est précisément Q01.
-
-\subsection{Le coût d’un filtre rigide}
-
-Sur Q01, le filtre fait remonter P28 en tête. En revanche, il retire P25 sur Q16, qui associe retard et objet perdu, et P12 sur Q21, qui concerne un titre perdu. Ces deux exclusions expliquent le passage de 21 à 19 références retrouvées parmi les trois premiers résultats.
-
-\note{Chaque question représente 4,76 points. Ces résultats suggèrent un choix à tester sur de nouveaux cas. Les trois demandes sans référence sont analysées séparément.}
-
+\note{Trois autres questions n’ont aucune référence attendue. Ces scores mesurent la recherche de documents. La justesse des réponses exige un contrôle distinct.}
 \clearpage
 \section{Quand la source est ignorée}
 
@@ -268,7 +204,6 @@ Un voyageur rate un concert. Les documents transmis, P29 et P06, ne définissent
 Les deux sorties sont issues des enregistrements fournis en cours. Leur lecture met en évidence deux erreurs différentes. L’expérience ne contient ni tirages répétés ni condition témoin comparable sans documents.
 
 \note{Deux échecs observés motivent des contrôles ciblés. Ils ne permettent pas d’estimer une fréquence générale d’erreur de Qwen.}
-
 \clearpage
 \section{Contrôler chaque affirmation}
 
@@ -292,8 +227,7 @@ Dans le premier brouillon, les 20~€ sont justifiés. La promesse d’un règle
 
 Dans Q15, le contexte transmis ne suffit pas pour le vélo. Demander des précisions évite une invention. Mais la procédure P16 existe dans le catalogue et aurait permis de mieux orienter la personne. Une seconde recherche ciblée est préférable avant de lui redemander les mêmes informations.
 
-\note{Ces quatre jugements illustrent une grille de lecture. Ils portent sur des brouillons distincts des deux sorties enregistrées étudiées page 10.}
-
+\note{Ces quatre jugements illustrent une grille de lecture. Ils portent sur des brouillons distincts des deux sorties enregistrées étudiées page 7.}
 \clearpage
 \section{Décider quand passer la main}
 
@@ -315,8 +249,7 @@ Tout orienter & 300 & 49 & 0 & 245\\
 
 Une fois le seuil fixé et le modèle réajusté, 48 pour cent des demandes de test sont orientées automatiquement. Parmi elles, 5 sur 144 sont mal dirigées, soit 3,47 pour cent. Le coût simulé vaut $156+5\times5=181$.
 
-\note{Ce seuil concerne le routage uniquement. Le rapport de coûts est hypothétique. Une organisation devrait le réestimer avant toute expérimentation réelle.}
-
+\note{Le seuil dépend du coût choisi. Si une erreur coûte six relectures, le seuil de 0,40 coûte 215 unités en validation, contre 222 pour 0,35. Cette simulation concerne uniquement l’orientation.}
 \clearpage
 \section{Une démonstration vérifiable}
 
@@ -340,51 +273,24 @@ Minutes & Taux & Montant & Contrôle\\
 
 Sur les 21 questions anglaises avec référence, le moteur local place 19 bonnes fiches en tête et 21 dans les trois premières. Sur 36 exemples supplémentaires rédigés pour les tests, 30 ont une référence. Le moteur en place 27 en tête et 30 dans les trois premières. Les six questions hors catalogue ne participent pas à ces taux.
 
-Le texte proposé est produit par des règles fixes. L’outil demande une relecture des montants. Il peut mal interpréter une négation ou une situation complexe. Les essais servent à repérer ces fragilités.
+Le moteur applique des règles fixes et signale tout montant pour relecture. Le test «~Je n’ai pas pris le train~» ajouté au cas Q01 bloque désormais le calcul, tout comme un retard annoncé au lieu d’un retard constaté. Ces essais ciblés laissent ouvertes d’autres formulations.
 
-\note{Le score affiché mesure une proximité lexicale. Il ne représente ni une probabilité de validité ni le score du modèle de routage de la page 12.}
-
+\note{Le score local mesure la proximité des mots. Il faut distinguer ce score du seuil d’orientation de la page 9 et de la validité de la réponse.}
 \clearpage
 \section{Quelle automatisation retenir~?}
 
-Les résultats appuient une délégation limitée. La recherche prépare les éléments du dossier. Le routage choisit une file de traitement lorsque son score le permet. Toute décision financière conserve une étape de validation humaine.
+Sur les 300 messages de test, le modèle en oriente correctement 251 si on le laisse tout traiter. Au seuil retenu, il oriente 144 dossiers, dont cinq vers le mauvais service. Les 156 autres passent à un agent.
 
-\subsection{Une règle de décision pour Q01}
+La recherche permet de préparer une réponse. Le cas Q01 montre pourquoi il faut confirmer le voyage, le retard à l’arrivée et le prix payé avant tout calcul. Un agent garde la décision financière.
 
-Le système doit d’abord établir que le voyage a eu lieu et que le retard est mesuré à l’arrivée. Ensuite il vérifie la tranche applicable, le prix effectivement payé et la présence de la source. Une opération déterministe calcule 20~€. Il reste à faire confirmer le dossier et à supprimer toute promesse de délai dépourvue de justification.
+\subsection{Ce qui reste à vérifier}
 
-\subsection{Conditions d’une nouvelle expérience}
+Les 300 messages couvrent seulement 30 situations en anglais. Une évaluation en français demanderait de nouvelles réclamations, avec des négations, des demandes multiples et des cas hors catalogue. Deux évaluateurs pourraient comparer à l’aveugle des réponses avec et sans documents, puis avec la bonne source imposée.
 
-Il faudrait réserver un ensemble inédit de situations, avec davantage de demandes hors catalogue, de négations et de problèmes multiples. Deux annotateurs jugeraient les réponses sans connaître le moteur utilisé. Les désaccords seraient consignés avant arbitrage.
+\subsection{Reproduire les résultats}
 
-Pour isoler l’effet de la recherche, on comparerait les mêmes demandes avec et sans contexte puis avec la source correcte imposée. L’échantillonnage statistique respecterait les groupes. Les indicateurs incluraient les réponses injustifiées, les refus évitables et le temps de vérification.
+Le dépôt décrit les 36 exemples publics et les tests du démonstrateur. Les résultats du cours sont archivés. Pour réentraîner le classifieur, il faut disposer de l’archive pédagogique originale.
 
-\subsection{Limite linguistique}
-
-Les mesures de performance concernent des messages anglais. L’interface française permet d’explorer les mécanismes. Son évaluation exige un corpus francophone indépendant.
-
-\note{Conclusion. Automatiser la préparation des dossiers paraît défendable sur ce corpus. Autoriser seul un remboursement dépasserait les preuves disponibles.}
-
-\clearpage
-\section{Reproduire les calculs}
-
-\subsection{Vérification publique}
-
-À la racine du dépôt, installer les dépendances dans un environnement isolé. Le test utilise Python et Node.js. Le carnet de chaque langue reprend les calculs à partir des sorties enregistrées.
-
-\begin{verbatim}
-python -m pip install -r requirements.txt
-python analyse.py
-\end{verbatim}
-Avec Node.js, la commande rejoue les 36 exemples originaux et vérifie les classements. Sans Node.js, elle affiche seulement les résultats archivés. Le code du moteur local se trouve dans le dossier web.
-
-\subsection{Recalcul à partir du corpus de cours}
-
-Les détenteurs de l’archive originale peuvent passer son chemin en argument. Le script contrôle les groupes, ajuste les modèles et recalcule les métriques. Les documents distribués en cours restent hors du dépôt.
-
-\begin{verbatim}
-python analyse.py "/path/to/course.zip"
-\end{verbatim}
 \subsection{Sources et outils}
 
 Corpus pédagogique RailNova, Université Côte d’Azur. Messages, procédures, questions et sorties enregistrées. Barème fictif.

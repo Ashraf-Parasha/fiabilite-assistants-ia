@@ -2,7 +2,7 @@
 
 Projet proposé et suivi en cours par le professeur Jean Noël Mattéi. Données fournies dans le cadre de son enseignement.
 
-[Rapport français · 15 pages](fr/rapport.pdf) · [Carnet Python FR](fr/analyse.ipynb) · [Code](analyse.py)
+[Rapport français · 11 pages](fr/rapport.pdf) · [Carnet Python FR](fr/analyse.ipynb) · [Code](analyse.py)
 
 Pour 75 minutes de retard sur un trajet à 80 €, la bonne règle se trouve en deuxième position. La réponse enregistrée propose pourtant 80 € au lieu de 20 €. Ce cas permet d’isoler trois risques liés à l’orientation, à la sélection des sources et à la justification des réponses.
 
@@ -12,7 +12,7 @@ Le classifieur oriente correctement 251 messages sur 300. Au seuil choisi en val
 
 Course project proposed and supervised by Professor Jean Noël Mattéi, who provided the course data.
 
-[English report · 15 pages](en/rapport.pdf) · [Python notebook EN](en/analyse.ipynb) · [Code](analyse.py)
+[English report · 11 pages](en/rapport.pdf) · [Python notebook EN](en/analyse.ipynb) · [Code](analyse.py)
 
 A passenger paid €80 and arrived 75 minutes late. The correct rule ranked second, yet the recorded answer proposed €80 instead of €20. The study separates routing, document ranking and support for each individual claim.
 
