@@ -144,19 +144,20 @@ La régression logistique minimise une perte logarithmique avec pénalisation qu
 Représentation & Variables & Exactitude & F1 macro\\
 \midrule
 Mots & 701 & 65,0\,\% & 0,645\\
+Mots et paires de mots & 3 922 & 60,7\,\% & 0,589\\
 Caractères (3 à 5) & 7 309 & 70,7\,\% & 0,670\\
 \bottomrule
 \end{tabular}\end{center}
 
-\subsection{Décision prise sur la validation}
+\subsection{Du TP à l’extension personnelle}
 
-Les fragments de caractères orientent correctement 212 messages sur 300, contre 195 pour les mots. Ils peuvent rapprocher certaines formes fléchies. Une analyse dédiée serait nécessaire pour leur attribuer le gain. Après sélection, le vocabulaire et les poids sont réestimés sur les 1 200 messages disponibles hors test.
+En TP, les mots seuls ont obtenu un meilleur F1 macro que les mots associés à leurs paires. J’ai ensuite testé des fragments de 3 à 5 caractères. Sur les 300 mêmes messages de validation, ils orientent correctement 212 demandes, contre 195 avec les mots seuls.
 
-\note{Le meilleur score de validation reste modeste pour une action engageante. Le score maximal sert à étudier le recours à un agent en page 9.}
+\note{Pour comparer les deux modèles retenus, j’ai réestimé séparément leur vocabulaire et leurs poids sur les 1\,200 messages hors test. Le test du TP avait déjà été consulté. Cette comparaison est rétrospective.}
 \clearpage
 \section{Où vont les dossiers mal orientés~?}
 
-Le modèle final emploie 8 135 variables. Sur les 300 messages de test, il en oriente correctement 251. Le F1 macro atteint 0,832. Les lignes ci-dessous indiquent le service attendu. Les colonnes reprennent les mêmes lettres pour le service prédit.
+Sur les mêmes 300 messages de test, le modèle du TP en oriente correctement 227 (75,67\,\%, F1 macro de 0,741). Celui qui utilise les fragments en classe bien 251 (83,67\,\%, F1 macro de 0,832). La matrice de ce second modèle indique le service attendu en ligne et le service prédit en colonne.
 
 \fig{.89}{matrix}
 
@@ -168,11 +169,11 @@ Sur les 35 demandes de la ligne D, 22 parviennent au bon service et 10 sont envo
 
 Sur les dix erreurs D vers A, deux lecteurs pourraient distinguer les pertes d’objets des réservations de places pour les bagages.
 
-\note{Le passage de 70,7 à 83,7 pour cent concerne deux partitions et deux ajustements différents. Il ne mesure pas à lui seul l’effet des 300 exemples ajoutés.}
+\note{Les deux modèles réussissent sur 210 demandes et échouent sur 32. Les fragments corrigent 41 erreurs du TP et en introduisent 17. Le gain net est de 24 demandes, soit 8 points sur ce test.}
 \clearpage
 \section{Comparer quatre stratégies}
 
-TF-IDF classe les 30 fiches par similarité. Sa variante filtrée conserve les cinq fiches du service prédit. Sur Q01, ce filtre place P28 en tête. Sur Q16 et Q21, il élimine les bonnes fiches P25 et P12.
+TF-IDF classe les 30 fiches par similarité. Le filtre ne conserve que les cinq fiches du service prédit. Avec le modèle du TP, il place la bonne fiche en tête 19 fois sur 21, et dans les trois premières 21 fois. Avec les fragments, ces scores passent à 17 et 19. Le filtre exclut P25 pour Q16 et P12 pour Q21.
 
 BM25 pondère chaque terme selon sa rareté et la longueur de la fiche. Les répétitions ont un effet décroissant. Ici, seuls les 30 documents servent au calcul des poids ($k_1=1{,}2$, $b=0{,}75$). La projection LSA réduit la matrice TF-IDF à 64 dimensions et conserve 38,1\,\% de la variance (huit itérations, graine 42).
 
@@ -184,7 +185,7 @@ Pour les 21 questions avec référence, on compte les succès au premier rang et
 
 Dans l’ordre du graphique, les MRR valent 0,905, 0,857, 0,976 et 0,897. BM25 place la bonne fiche en tête dans 20 cas sur 21. Sa seule erreur concerne Q01, où P19 devance P28. Chaque question pèse 4,76 points de pourcentage.
 
-\note{Trois autres questions n’ont aucune référence attendue. Ces scores mesurent la recherche de documents. La justesse des réponses exige un contrôle distinct.}
+\note{Le graphique utilise le filtre de l’extension. Un meilleur routage sur 300 messages ne garantit pas une meilleure recherche sur ces 21 questions. Trois autres questions sans référence sont exclues du calcul.}
 \clearpage
 \section{Quand la source est ignorée}
 
@@ -279,7 +280,7 @@ Le moteur applique des règles fixes et signale tout montant pour relecture. Le 
 \clearpage
 \section{Quelle automatisation retenir~?}
 
-Sur les 300 messages de test, le modèle en oriente correctement 251 si on le laisse tout traiter. Au seuil retenu, il oriente 144 dossiers, dont cinq vers le mauvais service. Les 156 autres passent à un agent.
+Les fragments de mots permettent d’orienter correctement 251 demandes sur 300, contre 227 pour le TP. Au seuil retenu, le modèle oriente 144 dossiers, dont cinq vers le mauvais service. Un agent examine les 156 autres.
 
 La recherche permet de préparer une réponse. Le cas Q01 montre pourquoi il faut confirmer le voyage, le retard à l’arrivée et le prix payé avant tout calcul. Un agent garde la décision financière.
 
@@ -289,7 +290,7 @@ Les 300 messages couvrent seulement 30 situations en anglais. Une évaluation en
 
 \subsection{Reproduire les résultats}
 
-Le dépôt décrit les 36 exemples publics et les tests du démonstrateur. Les résultats du cours sont archivés. Pour réentraîner le classifieur, il faut disposer de l’archive pédagogique originale.
+Les carnets comparent les deux modèles à partir des résultats enregistrés. Pour les réentraîner, exécuter \texttt{python analyse.py cours.zip} en remplaçant \texttt{cours.zip} par le chemin de l’archive originale. Les 36 tests du démonstrateur fonctionnent sans cette archive avec Node.js.
 
 \subsection{Sources et outils}
 
@@ -299,6 +300,6 @@ Corpus pédagogique RailNova, Université Côte d’Azur. Messages, procédures,
 
 P. Lewis et al. (2020). \href{https://arxiv.org/abs/2005.11401}{\emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.}} NeurIPS 33.
 
-Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.24.0\par}
+Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.22.3\par}
 \note{\href{https://github.com/Ashraf-Parasha/fiabilite-assistants-ia}{GitHub \quad / \quad fiabilite-assistants-ia}}
 \end{document}

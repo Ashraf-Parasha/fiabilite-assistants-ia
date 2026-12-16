@@ -25,7 +25,7 @@ def font(size,bold):
     return ImageFont.truetype(findfont(FontProperties(family='DejaVu Sans',weight='bold' if bold else 'normal')),size)
 def render(num):
     cam=Camera(pixel_width=1280,pixel_height=720,background_color='#081321',frame_rate=FPS)
-    key=['vectors','cosine','retrieval','audit'][num-1]
+    key=['routing','cosine','retrieval','audit'][num-1]
     command=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-s','1280x720','-pix_fmt','rgb24','-r',str(FPS),'-i','-','-an','-vcodec','libx264','-threads','2','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/(key+'.mp4'))]
     proc=subprocess.Popen(command,stdin=subprocess.PIPE)
     for frame in range(16*FPS):
@@ -44,25 +44,33 @@ def render(num):
             things.append(Polygon(tip,tip-d*.26+p*.13,tip-d*.26-p*.13,color=col,fill_opacity=1,stroke_width=1))
         draw((-6.15,2.77),(6.1,2.77),'#334967')
         text(-5.43,3.15,'RAILNOVA',mint,21,True)
-        text(0,3.15,['TF-IDF','cos(θ)','RAG','P28  /  Q01'][num-1],white,27,True)
+        text(0,3.15,['TF-IDF    ·    300','cos(θ)','RAG','P28  /  Q01'][num-1],white,27,True)
         for i in range(4):dot(5.2+.25*i,3.15,mint if i<=int(t/4) else grey,.055)
         draw((-6.15,-2.61),(6.14,-2.61),grey,1)
         draw((-6.15,-2.61),(-6.15+12.29*t/16,-2.61),mint,3)
         if num==1:
-            text(0,2.1,'train   ·   train   ·   delay   ·   compensation',white,35)
-            for i,(word,count,df,col) in enumerate([('train',2,18,blue),('delay',1,5,violet),('compensation',1,2,mint)]):
-                y=1.02-1.10*i
-                s=step(t,.3+.44*i)
-                text(-4.42,y,word,col,30,True)
-                w=(1+math.log(count))*(math.log(31/(df+1))+1)
-                val=count+(w-count)*step(t,6,3)
-                norm=math.sqrt(sum(((1+math.log(n))*(math.log(31/(d+1))+1))**2 for n,d in [(2,18),(1,5),(1,2)]))
-                scale=val*(1-step(t,10))+val/norm*step(t,10)
-                length=s*scale*(1.55+4*step(t,10))
-                draw((-2.64,y),(3.38,y),'#1c344b',32)
-                draw((-2.64,y),(-2.64+length,y),col,31)
-                if t>3.1:text(4.64,y,('df = '+str(df)+'/30') if t<6 else f'{scale:.2f}',white,27)
-            text(0,-2.03,'[ 2, 1, 1 ]' if t<4 else 'idf = 1 + ln(31 / (1 + df))' if t<10 else 'x  /  ‖x‖',mint,29)
+            # Counts on the same held-out split. The strings illustrate tokenisation.
+            text(0,2.1,'“Train delay”',white,37,True)
+            for i,(label,n,c,start) in enumerate([('delay',227,blue,1.4),('del   ela   lay',251,mint,7.8)]):
+                y=1.04-1.42*i
+                active=step(t,start,2.45)
+                colour=c if t>=start-.8 else grey
+                text(-4.6,y,label,colour,29,True)
+                a,b=-2.83,3.54
+                draw((a,y),(b,y),'#1c344b',36)
+                draw((a,y),(a+(b-a)*n/300*active,y),colour,35)
+                if active>0:
+                    text(4.95,y,f'{round(active*n)} / 300',c,32,True)
+                for k in (100,200):
+                    xx=a+(b-a)*k/300
+                    draw((xx,y-.28),(xx,y+.28),'#081321',2)
+            if t>=10.3:
+                x1=a+(b-a)*227/300
+                x2=a+(b-a)*251/300
+                draw((x1,.72),(x1,-.03),white,2)
+                draw((x1,.32),(x1+(x2-x1)*step(t,10.3,.8),.32),white,3)
+                draw((x2,.32),(x2,-.03),white,2)
+                text(0,-1.80,'251   −   227   =   +24',mint,36,True)
         elif num==2:
             x,y=-4.5,-1.69
             for i in range(7):draw((x+i*.83,y),(x+i*.83,2.1),'#1a324a',1)

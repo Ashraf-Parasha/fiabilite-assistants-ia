@@ -144,19 +144,20 @@ Logistic regression minimises log loss with an additional quadratic penalty. Reg
 Representation & Features & Accuracy & Macro F1\\
 \midrule
 Words & 701 & 65.0\% & 0.645\\
+Words and word pairs & 3,922 & 60.7\% & 0.589\\
 Characters (3 to 5) & 7,309 & 70.7\% & 0.670\\
 \bottomrule
 \end{tabular}\end{center}
 
-\subsection{Decision on validation data}
+\subsection{From coursework to the portfolio study}
 
-Character fragments route 212 of 300 messages correctly, against 195 for words. They can connect some inflected forms. Establishing that mechanism would require a dedicated analysis. After selection, both vocabulary and weights are refitted on all 1,200 non-test messages.
+In the coursework, individual words scored higher on macro F1 than words combined with adjacent pairs. I then tested fragments of three to five characters. On the same 300 validation messages, fragments routed 212 correctly, compared with 195 for whole words.
 
-\note{The best validation score still calls for caution in consequential decisions. Page 9 uses the highest score to examine referral to an agent.}
+\note{I refitted each selected model on the same 1,200 training and validation messages, including its vocabulary and weights. The test set had already been seen in class, so the comparison is retrospective.}
 \clearpage
 \section{Where do misrouted cases go?}
 
-The final model uses 8,135 features. It routes 251 of 300 test messages correctly. Macro F1 reaches 0.832. Rows indicate the expected team. Columns use the same letters for the predicted team.
+On the same 300 test messages, the coursework model routes 227 correctly (75.67\%, macro F1 of 0.741). The character model reaches 251 (83.67\%, macro F1 of 0.832). Its confusion matrix shows the expected team in each row and the predicted team in each column.
 
 \fig{.89}{matrix}
 
@@ -168,11 +169,11 @@ Of 35 claims in row D, 22 reach the correct team and 10 go to booking. Luggage r
 
 The first review would examine the ten D-to-A errors, separating lost property from requests to reserve space for baggage. Two reviewers should label ambiguous cases before any changes.
 
-\note{The change from 70.7 to 83.7 percent spans two splits and two fits. It cannot isolate the effect of adding 300 examples.}
+\note{Both models succeed on 210 requests and fail on 32. Character fragments correct 41 errors and introduce 17 others. The net gain is 24 correctly routed messages, or 8 percentage points on this test.}
 \clearpage
 \section{Comparing four strategies}
 
-TF-IDF ranks all 30 entries by similarity. Its filtered version keeps just the five entries for the predicted team. This moves P28 to first place on Q01 and removes the correct entries P25 and P12 on Q16 and Q21.
+TF-IDF ranks 30 procedures by similarity. Filtering keeps only the five from the predicted team. With the coursework model, this ranks the right procedure first in 19 of 21 cases and in the top three in all 21. With fragments, the counts fall to 17 and 19. The filter excludes P25 on Q16 and P12 on Q21.
 
 BM25 weights each term by rarity and document length. Repetition has diminishing returns. Only the 30 procedures determine these weights ($k_1=1.2$, $b=0.75$). The LSA projection reduces the TF-IDF matrix to 64 dimensions and retains 38.1\% of the variance (eight iterations, seed 42).
 
@@ -184,7 +185,7 @@ For the 21 queries with a reference, we count hits at rank one and in the top th
 
 In chart order, MRR values are 0.905, 0.857, 0.976 and 0.897. BM25 ranks the correct entry first in 20 of 21 cases. The only miss is Q01, where P19 outranks P28. Each question accounts for 4.76 percentage points.
 
-\note{Three other queries have no expected reference. These scores assess document retrieval. Answer accuracy requires a separate check.}
+\note{The chart uses the filter from the extension. Better routing on 300 messages does not guarantee better retrieval on these 21 questions. Three other questions lack a reference and are excluded.}
 \clearpage
 \section{When a source is ignored}
 
@@ -279,7 +280,7 @@ Fixed rules produce the draft and flag every amount for review. Adding “I did 
 \clearpage
 \section{How much should be automated?}
 
-Routing every test message sends 251 of 300 to the correct team. With the selected threshold, the model routes 144 requests and misdirects five of them. An agent reviews the remaining 156.
+Character fragments route 251 of 300 requests correctly, compared with 227 in the coursework. At the selected threshold, the model routes 144 requests and misdirects five of them. An agent reviews the remaining 156.
 
 Retrieval helps prepare a reply. Q01 illustrates the need to check the journey, actual arrival delay and fare paid before computing an amount. An agent retains responsibility for any payment.
 
@@ -289,7 +290,7 @@ The 300 test messages cover just 30 situations in English. A French evaluation w
 
 \subsection{Reproducing the results}
 
-The repository documents the 36 public examples and the local demonstration tests. Course results are archived. Retraining the classifier requires the original course archive.
+The notebooks compare both models using saved results. To refit them, run \texttt{python analyse.py course.zip} with the path to the original archive in place of \texttt{course.zip}. The 36 demo tests run with Node.js without this archive.
 
 \subsection{Sources and tools}
 
@@ -299,6 +300,6 @@ RailNova teaching corpus, Université Côte d’Azur. Messages, procedures, quer
 
 P. Lewis et al. (2020). \href{https://arxiv.org/abs/2005.11401}{\emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.}} NeurIPS 33.
 
-Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.24.0\par}
+Python 3.12 \quad NumPy 2.3.5 \quad scikit-learn 1.8.0 \quad Node.js 24.22.3\par}
 \note{\href{https://github.com/Ashraf-Parasha/fiabilite-assistants-ia}{GitHub \quad / \quad fiabilite-assistants-ia}}
 \end{document}

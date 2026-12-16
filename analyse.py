@@ -17,10 +17,11 @@ def read(z,name):
     return list(csv.DictReader(io.StringIO(z.read(name+'.csv').decode('utf-8-sig'))))
 
 def classify(doc, y, tr, te, mode):
-    kw={} if mode=='words' else {'analyzer':'char_wb','ngram_range':(3,5)}
+    kw={'words':{}, 'bigrams':{'ngram_range':(1,2)},
+        'char':{'analyzer':'char_wb','ngram_range':(3,5)}}[mode]
     v=TfidfVectorizer(**kw)
     x=v.fit_transform(doc[tr])
-    m=LogisticRegression(max_iter=1500,C=1,random_state=42).fit(x,y[tr])
+    m=LogisticRegression(max_iter=1500 if mode=="char" else 1000,C=1,random_state=42).fit(x,y[tr])
     probs=m.predict_proba(v.transform(doc[te]))
     pred=m.classes_[probs.argmax(axis=1)]
     return dict(accuracy=accuracy_score(y[te],pred),f1=f1_score(y[te],pred,average='macro'),
@@ -43,10 +44,11 @@ def ranked(scores,policies,cases,pred=None):
     rows=[]
     for scores_row,q,team in zip(scores,cases,pred if pred is not None else [None]*len(cases)):
         order=sorted(range(len(policies)),key=lambda i:(-scores_row[i],policies[i]['policy_id']))
-        ids=[policies[i]['policy_id'] for i in order if team is None or policies[i]['category']==team]
+        eligible=[i for i in order if team is None or policies[i]['category']==team]
+        ids=[policies[i]['policy_id'] for i in eligible]
         gold=q['reference_id']
         rank=(ids.index(gold)+1 if gold in ids else 31) if gold else None
-        rows.append(dict(case=q['case_id'],rank=rank,top=ids[:3],score=round(float(max(scores_row)),6)))
+        rows.append(dict(case=q['case_id'],rank=rank,top=ids[:3],score=round(float(scores_row[eligible[0]]),6)))
     rr=[r['rank'] for r in rows if r['rank']]
     return dict(n=len(rr),top1=sum(r==1 for r in rr),top3=sum(r<=3 for r in rr),
                 mrr=sum(1/r for r in rr if r<31)/len(rr),items=rows)
@@ -64,6 +66,11 @@ def run(archive):
     val={}
     for mode in ('words','char'):
         val[mode]=classify(doc,y,split=='train',split=='validation',mode)
+    # The original assignment compared words with words + adjacent pairs.
+    # The portfolio separately compares words with character fragments.
+    tp_val={'words':val['words'],'bigrams':classify(doc,y,split=='train',split=='validation','bigrams')}
+    tp_key=max(tp_val,key=lambda k:tp_val[k][0]['f1'])
+    out['coursework']={'validation':{k:v[0] for k,v in tp_val.items()},'model':tp_key}
     out['validation']={k:v[0] for k,v in val.items()}
     key=max(val,key=lambda k:val[k][0]['f1'])
     out['model']=key
@@ -76,6 +83,14 @@ def run(archive):
     fit=split!='test'
     out['test'],m,v,scores,pred=classify(doc,y,fit,~fit,key)
     out['operating_point']=cost_curve(scores,y[~fit],pred)[int(round(t*20))]
+    tp=out['coursework']
+    tp['test'],tp_model,tp_vocab,_,tp_pred=classify(doc,y,fit,~fit,tp_key)
+    course_ok=tp_pred==y[~fit]
+    extension_ok=pred==y[~fit]
+    out['paired']={'both_correct':int((course_ok & extension_ok).sum()),
+                   'coursework_only':int((course_ok & ~extension_ok).sum()),
+                   'extension_only':int((~course_ok & extension_ok).sum()),
+                   'neither':int((~course_ok & ~extension_ok).sum())}
     docs=[r['title']+' '+r['body'] for r in p]
     queries=[r['request'] for r in q]
     tf=TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True)
@@ -86,6 +101,9 @@ def run(archive):
     svd=TruncatedSVD(n_components=64,random_state=42,n_iter=8).fit(corpus)
     latent=normalize(svd.transform(Q))@normalize(svd.transform(P)).T
     predicted=m.predict(v.transform(queries))
+    tp['filtered']=ranked(sim,p,q,tp_model.predict(tp_vocab.transform(queries)))
+    # Only the summary of the original TP filter is needed in the public results.
+    del tp['filtered']['items']
     out['retrieval']={'tfidf':ranked(sim,p,q),'filtered':ranked(sim,p,q,predicted),
                       'bm25':ranked(bm25(docs,queries),p,q),'lsa64':ranked(latent,p,q)}
     out['explained']=float(svd.explained_variance_ratio_.sum())
@@ -106,17 +124,40 @@ def check(actual,filename):
     for a,b in zip(actual['items'],saved['items'],strict=True):
         assert a['top']==b['top'] and abs(a['score']-b['score'])<1e-8
 
+def compare_runs(results):
+    """Check that the aggregate comparison agrees with both confusion matrices."""
+    tp=results['coursework']
+    cells=results['paired']
+    assert sum(cells.values())==results['sizes']['test']
+    for model,only in ((tp,'coursework_only'),(results,'extension_only')):
+        test=model['test']
+        hits=int(np.trace(test['counts']))
+        assert hits==cells['both_correct']+cells[only]
+        assert np.isclose(test['accuracy'],hits/results['sizes']['test'])
+        assert model['model']==max(model['validation'],key=lambda k:model['validation'][k]['f1'])
+    for table in (tp['filtered'], *results['retrieval'].values()):
+        assert 0<=table['top1']<=table['top3']<=table['n']==21
+    print('Correctly routed (coursework, extension):',
+          *(int(np.trace(m['test']['counts'])) for m in (tp,results)))
+
 if __name__=='__main__':
     if len(sys.argv)>1:
         result=run(sys.argv[1])
+        compare_runs(result)
         (ROOT/'metrics.json').write_text(json.dumps(result,indent=2,sort_keys=True))
-        print(result['model'],result['test'])
+        for label,experiment in [('coursework',result['coursework']),('extension',result)]:
+            test=experiment['test']
+            print(label,experiment['model'],int(np.trace(test['counts'])),'/',int(np.sum(test['counts'])),
+                  'accuracy',test['accuracy'],'macro F1',test['f1'])
+        print('Paired comparison',result['paired'])
         for k,r in result['retrieval'].items():print(k,r['top1'],r['top3'],r['mrr'])
     elif shutil.which('node'):
+        compare_runs(json.loads((ROOT/'metrics.json').read_text()))
         result=json.loads(subprocess.check_output(['node',str(ROOT/'benchmark.js')]))
         check(result,ROOT/'expected.json')
         print('36 checks OK',result['summary'])
     else:
+        compare_runs(json.loads((ROOT/'metrics.json').read_text()))
         print('Saved results only. Install Node.js for the 36-case test or pass a course ZIP.')
         print(json.loads((ROOT/'expected.json').read_text())['summary'])
 
